@@ -1,0 +1,26 @@
+{
+    "dataset_file": "data/processed/pump_features.csv",
+    "dataset_sha256": "124421b19ec584c98507425f3753a362a4461d521dfe093630873f26d72b78fb",
+    "manifest_sha256": "2de8742c50ae717cd2d88a768228fabe220ee0517024b8c90ad0dc16a2efeb99",
+    "reference_predictions_sha256": "e47372d71ff6d1ef19caa015902f41fa5836d541e0c5bf79d062ffbce20210d0",
+    "total_recordings": 868,
+    "training_recordings": 694,
+    "testing_recordings": 174,
+    "feature_count": 18,
+    "random_state": 42,
+    "test_fraction": 0.2,
+    "split_method": "historical_stratified_recording_split",
+    "historical_split_label_mapping": {
+        "abnormal": 0,
+        "normal": 1
+    },
+    "canonical_label_mapping": {
+        "normal": 0,
+        "abnormal": 1
+    },
+    "source_release": "v1.0.0",
+    "source_commit": "c2c1322",
+    "sklearn_version": "1.9.0",
+    "pandas_version": "3.0.3",
+    "numpy_version": "2.4.6"
+}

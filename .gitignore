@@ -29,3 +29,9 @@ data/
 
 # Locally generated trained model
 models/*.joblib
+
+# Local analytical runs
+runs/
+
+# Locally reconstructed dataset manifest
+config/dataset_split_manifest.csv

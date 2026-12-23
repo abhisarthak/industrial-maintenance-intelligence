@@ -3,6 +3,10 @@
 import joblib
 import numpy as np
 import pandas as pd
+
+from src.prediction_validation import (
+    load_verified_predictions,
+)
 import shap
 
 import matplotlib
@@ -10,37 +14,71 @@ matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
 
-from src.data_validation import (
+from src.config import (
+    RESULTS_DIR,
+    MODELS_DIR,
     ROOT,
     FEATURE_COLUMNS,
-    validate_dataset,
+    LABEL_MAPPING,
+    NORMAL_CLASS,
+    ABNORMAL_CLASS,
+    SHAP_TOLERANCE,
+    PROBABILITY_TOLERANCE,
+)
+
+from src.dataset_split import (
+    load_verified_split,
+    require,
 )
 
 
 def generate_explanations():
 
-    df = validate_dataset(check_audio=False)
+    _, X_test, _, y_test = load_verified_split()
 
     artifact = joblib.load(
-        ROOT / "models/random_forest_baseline.joblib"
+        MODELS_DIR / "random_forest_baseline.joblib"
     )
 
     model = artifact["model"]
 
-    abnormal_class = artifact["abnormal_class"]
+    require(
+        artifact["label_mapping"] == LABEL_MAPPING,
+        "Non-canonical model label mapping"
+    )
+
+    require(
+        artifact["abnormal_class"] == ABNORMAL_CLASS,
+        "Incorrect abnormal class"
+    )
+
+    require(
+        artifact["feature_columns"] == FEATURE_COLUMNS,
+        "Model feature ordering mismatch"
+    )
+
+    require(
+        list(model.classes_) == [NORMAL_CLASS, ABNORMAL_CLASS],
+        "Unexpected model classes"
+    )
+
+    abnormal_class = ABNORMAL_CLASS
 
     class_index = list(model.classes_).index(
         abnormal_class
     )
 
-    predictions = pd.read_csv(
-        ROOT / "results/verified_test_predictions.csv"
+    predictions = load_verified_predictions()
+
+    np.testing.assert_array_equal(
+        X_test.index.to_numpy(),
+        predictions["recording_index"].to_numpy()
     )
 
-    X_test = df.loc[
-        predictions["recording_index"],
-        FEATURE_COLUMNS
-    ]
+    np.testing.assert_array_equal(
+        y_test.to_numpy(),
+        predictions["actual_abnormal"].to_numpy()
+    )
 
     explainer = shap.TreeExplainer(model)
 
@@ -64,13 +102,15 @@ def generate_explanations():
     np.testing.assert_allclose(
         reconstructed,
         p_abnormal,
-        atol=1e-6
+        atol=SHAP_TOLERANCE,
+        rtol=0
     )
 
     np.testing.assert_allclose(
         p_abnormal,
         predictions["p_abnormal"],
-        atol=1e-10
+        atol=PROBABILITY_TOLERANCE,
+        rtol=0
     )
 
     importance = pd.DataFrame({
@@ -83,7 +123,7 @@ def generate_explanations():
         ascending=False
     )
 
-    output = ROOT / "results/explainability"
+    output = RESULTS_DIR / "explainability"
     output.mkdir(parents=True, exist_ok=True)
 
     importance.to_csv(
@@ -93,7 +133,7 @@ def generate_explanations():
 
     shap.plots.beeswarm(
         abnormal_shap,
-        max_display=18,
+        max_display=len(FEATURE_COLUMNS),
         show=False
     )
 
@@ -106,7 +146,7 @@ def generate_explanations():
 
     shap.plots.bar(
         abnormal_shap,
-        max_display=18,
+        max_display=len(FEATURE_COLUMNS),
         show=False
     )
 
@@ -121,7 +161,7 @@ def generate_explanations():
 
     shap.plots.waterfall(
         abnormal_shap[example],
-        max_display=18,
+        max_display=len(FEATURE_COLUMNS),
         show=False
     )
 

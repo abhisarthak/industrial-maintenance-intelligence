@@ -3,6 +3,10 @@
 import numpy as np
 import pandas as pd
 
+from src.prediction_validation import (
+    load_verified_predictions,
+)
+
 from sklearn.preprocessing import StandardScaler
 
 from src.data_validation import (
@@ -12,17 +16,22 @@ from src.data_validation import (
 )
 
 
-BASE_FAILURE_COST = 50_000
-BASE_MAINTENANCE_COST = 6_000
+from src.config import (
+    RESULTS_DIR,
+    BASE_FAILURE_COST,
+    BASE_MAINTENANCE_COST,
+    MAINTENANCE_SEVERITY_MULTIPLIER,
+    SEVERITY_THRESHOLDS,
+    MAINTENANCE_DURATION_HOURS,
+    HIGH_RISK_THRESHOLD,
+)
 
 
 def build_economic_candidates():
 
     df = validate_dataset(check_audio=False)
 
-    candidates = pd.read_csv(
-        ROOT / "results/verified_test_predictions.csv"
-    )
+    candidates = load_verified_predictions()
 
     if candidates["recording_index"].duplicated().any():
         raise ValueError("Duplicate candidate identifiers")
@@ -82,13 +91,13 @@ def build_economic_candidates():
 
     candidates["maintenance_cost"] = (
         BASE_MAINTENANCE_COST
-        * (1 + 0.5 * severity_normalized)
+        * (1 + MAINTENANCE_SEVERITY_MULTIPLIER * severity_normalized)
     )
 
     candidates["maintenance_hours"] = pd.cut(
         severity,
-        bins=[-np.inf, 3, 4.5, 6, np.inf],
-        labels=[2, 4, 6, 8]
+        bins=[-np.inf, *SEVERITY_THRESHOLDS, np.inf],
+        labels=list(MAINTENANCE_DURATION_HOURS)
     ).astype(int)
 
     candidates["expected_loss_proxy"] = (
@@ -107,11 +116,11 @@ def build_economic_candidates():
     )
 
     candidates["high_risk"] = (
-        candidates["p_abnormal"] >= 0.80
+        candidates["p_abnormal"] >= HIGH_RISK_THRESHOLD
     ).astype(int)
 
     candidates.to_csv(
-        ROOT / "results/economic_candidates.csv",
+        RESULTS_DIR / "economic_candidates.csv",
         index=False
     )
 

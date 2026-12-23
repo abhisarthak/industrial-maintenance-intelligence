@@ -41,7 +41,11 @@ optimization into a unified maintenance decision framework.
 | Improvement over ML ranking | 8.40% |
 | Analytical regression tests | 13 passed |
 | Dashboard integration tests | 4 passed |
-| Total automated tests | 17/17 passed |
+| Additional integrity tests | 15 passed |
+| Total automated tests | 32/32 passed |
+| Acoustic feature values verified | 15,624/15,624 |
+| Unseen-pump pooled accuracy | 54.15% |
+| Unseen-pump pooled ROC-AUC | 0.6231 |
 
 Financial results represent modeled scenario benefits,
 not realized industrial savings.
@@ -92,9 +96,13 @@ Data validation checks missing values, duplicate recording
 identifiers, non-finite features and correspondence between
 the processed dataset and available raw audio files.
 
-The maintained pipeline starts from existing processed
-features. Raw-audio feature regeneration remains part of
-the historical research workflow.
+The maintained analytical pipeline starts from processed
+features. A separate acoustic feature audit reproduced all
+15,624 historical feature values within specified numerical
+tolerances across all 868 recordings.
+
+The original recordings contain eight channels, sampled at
+16 kHz, with a duration of ten seconds each.
 
 ## 5. Machine Learning
 
@@ -126,9 +134,17 @@ abnormal class using the model's class ordering.
 This prevents incorrect interpretation of predict_proba
 columns.
 
-The evaluation uses a historical stratified recording-level
-split. Generalization to unseen pump identifiers has not
-been established.
+The maintained implementation uses canonical labels:
+normal = 0 and abnormal = 1.
+
+The historical stratified recording-level partition is
+preserved using a fingerprint-verified local manifest.
+
+Leave-One-Pump-Out evaluation produced pooled accuracy
+of 54.15%, balanced accuracy of 52.41%, and ROC-AUC of
+0.6231. Generalization to unseen pump identifiers is weak.
+
+See [Generalization Evaluation](docs/generalization-evaluation.md).
 
 ## 6. Explainable AI
 
@@ -238,6 +254,10 @@ to 36 candidates.
 
 The implementation uses SciPy MILP with the HiGHS solver.
 
+An independent dynamic programming audit reproduced both
+the economic and risk-constrained optimal objectives,
+with zero observed objective difference.
+
 ## 9. Maintenance Strategy Benchmarking
 
 | Strategy | Selected | Hours | Abnormal selected | Modeled net benefit (INR) |
@@ -272,43 +292,63 @@ The dashboard presents:
 The dashboard consumes verified analytical outputs
 rather than maintaining separate result calculations.
 
+It resolves the latest successfully published local run
+and verifies artifact fingerprints. If no local run is
+available, it displays committed reference results.
+
 It displays offline results and does not perform live
 acoustic inference.
 
 ## 11. Repository Structure
 
 ```text
+config/
+    dataset_metadata.json
+    dataset_split_manifest.csv  # generated locally
+
 src/
+    config.py
     data_validation.py
+    prepare_split.py
+    dataset_split.py
+    feature_extraction.py
+    feature_audit.py
     train_model.py
+    prediction_validation.py
     explainability.py
     economic_model.py
+    economic_validation.py
     optimization.py
+    generalization.py
     pipeline.py
+    publication.py
 
 tests/
     test_pipeline.py
     test_dashboard.py
-
-models/
-    random_forest_baseline.joblib
-
-results/
-    verified_model_metrics.json
-    verified_optimization_metrics.json
-    verified_test_predictions.csv
-    verified_maintenance_candidates.csv
-    verified_maintenance_portfolio.csv
-    verified_strategy_comparison.csv
-    explainability/
+    test_integrity.py
 
 notebooks/
     app.py
     01_End_to_End_Pump_Predictive_Maintenance.ipynb
 
 docs/
+    verification-report.md
+    generalization-evaluation.md
+    reproducibility.md
     development-history.md
     legacy/
+
+results/       # historical reference results
+models/        # locally trained model
+runs/          # locally published analytical runs
+data/          # local raw and processed datasets
+
+README.md
+CHANGELOG.md
+requirements.txt
+requirements-lock.txt
+.gitignore
 ```
 
 ## 12. Installation and Execution
@@ -346,9 +386,23 @@ data/processed/pump_features.csv
 
 The dataset is not included in the repository.
 
+Reconstruct and verify the permanent dataset partition:
+
 ```bash
-python -m src.pipeline
+python -m src.prepare_split
+python -m src.dataset_split
 ```
+
+Execute and publish a complete verified analytical run:
+
+```bash
+python -m src.publication
+```
+
+The low-level `python -m src.pipeline` command writes
+directly to configured output directories.
+
+See [Reproducibility Guide](docs/reproducibility.md).
 
 ### Run automated verification
 
@@ -376,6 +430,12 @@ The maintained implementation provides:
 - Maintenance constraint verification
 - Historical numerical regression tests
 - Streamlit integration tests
+- Canonical label and partition verification
+- Prediction and economic artifact validation
+- SHA-256 artifact fingerprints
+- Staged execution and atomic publication
+- Tested failure recovery and corruption detection
+- 32 automated regression tests
 
 The processed-feature analytical pipeline completed
 three consecutive local runs in 1.28, 1.13 and 1.18 seconds.
@@ -388,8 +448,10 @@ These runtimes exclude raw-audio feature extraction.
   with four pump identifiers.
 - Maintenance candidates represent recordings,
   not independent physical assets.
-- The evaluation is recording-level rather than
-  unseen-pump validation.
+- Recording-level evaluation achieves 88.51% accuracy,
+  but unseen-pump pooled accuracy is only 54.15%.
+- Unseen-pump pooled balanced accuracy is 52.41%,
+  indicating weak generalization.
 - Historical test data informed threshold analysis.
 - The classifier identifies abnormal conditions,
   not remaining useful life or time to failure.
@@ -417,6 +479,16 @@ See [Historical Development Record](docs/development-history.md).
 
 Python, NumPy, Pandas, SciPy, scikit-learn, Librosa,
 SHAP, Matplotlib, Seaborn, Streamlit, Joblib, Git.
+
+## 17. Verification and Release Documentation
+
+- [Verification Report](docs/verification-report.md)
+- [Generalization Evaluation](docs/generalization-evaluation.md)
+- [Reproducibility Guide](docs/reproducibility.md)
+- [Release Changelog](CHANGELOG.md)
+
+The project is an offline research prototype rather than
+a production-ready industrial maintenance system.
 
 ## Author
 

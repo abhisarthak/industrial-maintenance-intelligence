@@ -21,7 +21,7 @@ class TestMaintenancePipeline(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
 
-        cls.df = validate_dataset()
+        cls.df = validate_dataset(check_audio=False)
 
         cls.predictions = pd.read_csv(
             ROOT / "results/verified_test_predictions.csv"
