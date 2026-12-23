@@ -1,0 +1,17 @@
+{
+    "strategy": "Risk-constrained MILP",
+    "selected_candidates": 37,
+    "maintenance_hours": 148.0,
+    "abnormal_selected": 36,
+    "normal_selected": 1,
+    "high_risk_selected": 37,
+    "expected_loss_proxy": 2360004.194442893,
+    "maintenance_cost": 258487.09665672938,
+    "net_benefit": 2101517.097786164,
+    "selection_precision_pct": 97.29729729729729,
+    "abnormal_coverage_pct": 39.56043956043956,
+    "high_risk_coverage_pct": 62.71186440677966,
+    "capacity_utilization_pct": 100.0,
+    "benefit_per_hour": 14199.439849906514,
+    "improvement_vs_ml_pct": 8.402814435627052
+}
