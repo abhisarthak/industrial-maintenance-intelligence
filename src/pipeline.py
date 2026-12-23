@@ -2,7 +2,7 @@
 
 from time import perf_counter
 
-from src.data_validation import validate_dataset
+from src.dataset_split import load_verified_split
 from src.train_model import train_model
 from src.explainability import generate_explanations
 from src.economic_model import build_economic_candidates
@@ -14,7 +14,7 @@ def run_pipeline():
     start = perf_counter()
 
     stages = [
-        ("Data validation", validate_dataset),
+        ("Dataset and split validation", load_verified_split),
         ("Model training", train_model),
         ("SHAP explainability", generate_explanations),
         ("Economic modeling", build_economic_candidates),

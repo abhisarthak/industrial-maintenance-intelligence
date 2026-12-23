@@ -1,12 +1,13 @@
-"""Reproduce and persist the historical Random Forest."""
+"""Train and evaluate the canonical Random Forest model."""
 
 import json
 
 import joblib
+import numpy as np
 import pandas as pd
 
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.model_selection import train_test_split
+
 from sklearn.metrics import (
     accuracy_score,
     precision_score,
@@ -18,79 +19,120 @@ from sklearn.metrics import (
     log_loss,
 )
 
-from src.data_validation import (
-    ROOT,
+from src.config import (
+    DATASET_PATH,
+    DATASET_METADATA_PATH,
+    SPLIT_MANIFEST_PATH,
     FEATURE_COLUMNS,
-    validate_dataset,
+    METADATA_COLUMNS,
+    LABEL_MAPPING,
+    NORMAL_CLASS,
+    ABNORMAL_CLASS,
+    RANDOM_STATE,
+    RF_PARAMETERS,
+    CLASSIFICATION_THRESHOLD,
+    PROBABILITY_TOLERANCE,
+    MODELS_DIR,
+    RESULTS_DIR,
 )
 
-
-RANDOM_STATE = 42
-
-HISTORICAL_LABEL_MAPPING = {
-    "abnormal": 0,
-    "normal": 1,
-}
+from src.dataset_split import (
+    load_verified_split,
+    sha256_file,
+    require,
+)
 
 
 def train_model():
 
-    df = validate_dataset()
-
-    X = df[FEATURE_COLUMNS]
-
-    y = df["Condition"].map(
-        HISTORICAL_LABEL_MAPPING
-    )
-
-    X_train, X_test, y_train, y_test = train_test_split(
-        X,
-        y,
-        test_size=0.2,
-        random_state=RANDOM_STATE,
-        stratify=y,
+    X_train, X_test, y_train, y_test = (
+        load_verified_split()
     )
 
     model = RandomForestClassifier(
-        n_estimators=200,
-        max_depth=None,
-        max_features="sqrt",
-        min_samples_leaf=1,
-        min_samples_split=2,
-        random_state=RANDOM_STATE,
-        n_jobs=-1,
+        **RF_PARAMETERS
     )
 
     model.fit(X_train, y_train)
 
-    abnormal_class = HISTORICAL_LABEL_MAPPING["abnormal"]
-
-    class_index = list(model.classes_).index(
-        abnormal_class
+    require(
+        list(model.classes_)
+        == [NORMAL_CLASS, ABNORMAL_CLASS],
+        "Unexpected model class ordering"
     )
 
-    p_abnormal = model.predict_proba(
-        X_test
-    )[:, class_index]
+    probabilities = model.predict_proba(X_test)
 
-    y_actual = (
-        y_test.to_numpy() == abnormal_class
+    abnormal_index = list(model.classes_).index(
+        ABNORMAL_CLASS
+    )
+
+    normal_index = list(model.classes_).index(
+        NORMAL_CLASS
+    )
+
+    p_abnormal = probabilities[:, abnormal_index]
+    p_normal = probabilities[:, normal_index]
+
+    require(
+        np.isfinite(probabilities).all(),
+        "Non-finite model probabilities"
+    )
+
+    require(
+        ((probabilities >= 0)
+         & (probabilities <= 1)).all(),
+        "Probabilities outside valid bounds"
+    )
+
+    require(
+        np.allclose(
+            p_abnormal + p_normal,
+            1.0,
+            atol=PROBABILITY_TOLERANCE,
+            rtol=0
+        ),
+        "Probability normalization mismatch"
+    )
+
+    # Canonical semantics throughout:
+    # Normal = 0, Abnormal = 1
+
+    y_actual = y_test.to_numpy(dtype=int)
+
+    y_pred = np.where(
+        p_abnormal >= CLASSIFICATION_THRESHOLD,
+        ABNORMAL_CLASS,
+        NORMAL_CLASS
     ).astype(int)
-
-    y_pred = (p_abnormal >= 0.5).astype(int)
 
     metrics = {
         "accuracy": float(
             accuracy_score(y_actual, y_pred)
         ),
         "precision": float(
-            precision_score(y_actual, y_pred)
+            precision_score(
+                y_actual,
+                y_pred,
+                pos_label=ABNORMAL_CLASS,
+                zero_division=0
+            )
         ),
         "recall": float(
-            recall_score(y_actual, y_pred)
+            recall_score(
+                y_actual,
+                y_pred,
+                pos_label=ABNORMAL_CLASS,
+                zero_division=0
+            )
         ),
         "f1": float(
-            f1_score(y_actual, y_pred)
+            f1_score(
+                y_actual,
+                y_pred,
+                pos_label=ABNORMAL_CLASS,
+                zero_division=0
+            )
         ),
         "roc_auc": float(
             roc_auc_score(y_actual, p_abnormal)
@@ -99,67 +141,117 @@ def train_model():
             brier_score_loss(y_actual, p_abnormal)
         ),
         "log_loss": float(
-            log_loss(y_actual, p_abnormal)
+            log_loss(
+                y_actual,
+                p_abnormal,
+                labels=[NORMAL_CLASS, ABNORMAL_CLASS]
+            )
         ),
         "confusion_matrix": confusion_matrix(
             y_actual,
             y_pred,
-            labels=[0, 1]
+            labels=[NORMAL_CLASS, ABNORMAL_CLASS]
         ).tolist(),
         "training_samples": len(X_train),
         "testing_samples": len(X_test),
         "feature_count": len(FEATURE_COLUMNS),
-        "threshold": 0.5,
+        "threshold": CLASSIFICATION_THRESHOLD,
     }
+
+    df = pd.read_csv(DATASET_PATH)
 
     predictions = df.loc[
         X_test.index,
-        ["Pump_ID", "Condition", "Filename"]
+        METADATA_COLUMNS
     ].copy()
 
     predictions.insert(
-        0, "recording_index", X_test.index
+        0,
+        "recording_index",
+        X_test.index
     )
 
     predictions["actual_abnormal"] = y_actual
     predictions["predicted_abnormal"] = y_pred
     predictions["p_abnormal"] = p_abnormal
-    predictions["p_normal"] = 1 - p_abnormal
 
-    model_dir = ROOT / "models"
-    results_dir = ROOT / "results"
+    # Preserve the historical exported CSV convention.
+    predictions["p_normal"] = 1.0 - p_abnormal
 
-    model_dir.mkdir(exist_ok=True)
-    results_dir.mkdir(exist_ok=True)
+    require(
+        np.array_equal(
+            predictions["Condition"]
+            .map(LABEL_MAPPING)
+            .to_numpy(),
+            y_actual
+        ),
+        "Actual condition-label mismatch"
+    )
+
+    require(
+        predictions["recording_index"].is_unique,
+        "Duplicate test recording identifiers"
+    )
+
+    with DATASET_METADATA_PATH.open() as f:
+        dataset_metadata = json.load(f)
 
     artifact = {
         "model": model,
-        "feature_columns": FEATURE_COLUMNS,
-        "label_mapping": HISTORICAL_LABEL_MAPPING,
-        "abnormal_class": abnormal_class,
+        "feature_columns": list(FEATURE_COLUMNS),
+        "label_mapping": dict(LABEL_MAPPING),
+        "normal_class": NORMAL_CLASS,
+        "abnormal_class": ABNORMAL_CLASS,
         "random_state": RANDOM_STATE,
+        "classification_threshold":
+            CLASSIFICATION_THRESHOLD,
+        "model_parameters": dict(RF_PARAMETERS),
+        "dataset_sha256":
+            dataset_metadata["dataset_sha256"],
+        "manifest_sha256":
+            sha256_file(SPLIT_MANIFEST_PATH),
     }
+
+    MODELS_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    RESULTS_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
 
     joblib.dump(
         artifact,
-        model_dir / "random_forest_baseline.joblib"
+        MODELS_DIR / "random_forest_baseline.joblib"
     )
 
     predictions.to_csv(
-        results_dir / "verified_test_predictions.csv",
+        RESULTS_DIR / "verified_test_predictions.csv",
         index=False
     )
 
-    with open(
-        results_dir / "verified_model_metrics.json",
-        "w"
-    ) as f:
-        json.dump(metrics, f, indent=4)
+    with (
+        RESULTS_DIR / "verified_model_metrics.json"
+    ).open("w") as f:
 
-    print("\nMODEL TRAINING: PASS")
+        json.dump(
+            metrics,
+            f,
+            indent=4,
+            allow_nan=False
+        )
+
+    print("\nCANONICAL MODEL TRAINING: PASS")
+    print("Label mapping:", LABEL_MAPPING)
+    print("Model classes:", model.classes_)
+    print("Abnormal class:", ABNORMAL_CLASS)
+    print("Normal class:", NORMAL_CLASS)
+
     print(json.dumps(metrics, indent=4))
 
-    print("\nSaved model and verified predictions.")
+    print("\nSaved canonical model and predictions.")
 
     return model, predictions, metrics
 

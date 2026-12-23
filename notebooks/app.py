@@ -5,6 +5,23 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
+import numpy as np
+import sys
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.config import (
+    RESULTS_DIR,
+    MAX_SELECTIONS,
+    MAX_HOURS,
+    HIGH_RISK_THRESHOLD,
+    MIN_HIGH_RISK_COVERAGE,
+    BASE_FAILURE_COST,
+    BASE_MAINTENANCE_COST,
+)
 
 
 st.set_page_config(
@@ -14,7 +31,9 @@ st.set_page_config(
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS = ROOT / "results"
+from src.publication import resolve_published_results
+
+RESULTS = resolve_published_results()
 
 
 def load_data():
@@ -101,7 +120,7 @@ c2.metric(
 
 c3.metric(
     "Maintenance hours",
-    f"{kpis['maintenance_hours']:.0f}/148"
+    f"{kpis['maintenance_hours']:.0f}/{MAX_HOURS}"
 )
 
 c4.metric(
@@ -128,7 +147,11 @@ c3.metric(
 
 c4.metric(
     "Improvement vs ML ranking",
-    f"{kpis['improvement_vs_ml_pct']:.2f}%"
+    (
+        f"{kpis['improvement_vs_ml_pct']:.2f}%"
+        if kpis["improvement_vs_ml_pct"] is not None
+        else "N/A"
+    )
 )
 
 c1, c2, c3, c4 = st.columns(4)
@@ -307,9 +330,30 @@ c3.metric(
 
 st.subheader("Selected Portfolio Risk Distribution")
 
+risk_edges = sorted({
+    0.0,
+    0.2,
+    0.4,
+    0.6,
+    HIGH_RISK_THRESHOLD,
+    1.0,
+})
+
+risk_labels = [
+    f"[{left:.2f}, {right:.2f}"
+    + ("]" if right == 1.0 else ")")
+    for left, right in zip(
+        risk_edges[:-1], risk_edges[1:]
+    )
+]
+
+risk_edges[-1] = np.nextafter(1.0, np.inf)
+
 distribution = pd.cut(
     portfolio["p_abnormal"],
-    bins=[0, 0.2, 0.4, 0.6, 0.8, 1.0],
+    bins=risk_edges,
+    labels=risk_labels,
+    right=False,
     include_lowest=True
 ).value_counts().sort_index()
 
@@ -413,13 +457,13 @@ st.divider()
 
 with st.expander("Scenario assumptions and limitations"):
 
-    st.markdown("""
-    - Maximum selected candidates: 37.
-    - Maintenance capacity: 148 hours.
-    - High-risk threshold: abnormal probability >= 0.80.
-    - Minimum high-risk coverage: 60%.
-    - Base failure consequence: ₹50,000.
-    - Base maintenance cost: ₹6,000.
+    st.markdown(f"""
+    - Maximum selected candidates: {MAX_SELECTIONS}.
+    - Maintenance capacity: {MAX_HOURS} hours.
+    - High-risk threshold: abnormal probability >= {HIGH_RISK_THRESHOLD:.2f}.
+    - Minimum high-risk coverage: {MIN_HIGH_RISK_COVERAGE:.0%}.
+    - Base failure consequence: ₹{BASE_FAILURE_COST:,}.
+    - Base maintenance cost: ₹{BASE_MAINTENANCE_COST:,}.
     - Severity is a candidate-relative acoustic distance.
     - Abnormal probability is not a validated future
       failure probability.

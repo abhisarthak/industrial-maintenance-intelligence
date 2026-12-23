@@ -12,12 +12,21 @@ from scipy.optimize import (
     LinearConstraint,
 )
 
-from src.data_validation import ROOT
+from src.config import ROOT, RESULTS_DIR
+
+from src.dataset_split import require
+
+from src.economic_validation import (
+    load_verified_economic_candidates,
+)
 
 
-MAX_SELECTIONS = 37
-MAX_HOURS = 148
-MIN_HIGH_RISK_COVERAGE = 0.60
+from src.config import (
+    MAX_SELECTIONS,
+    MAX_HOURS,
+    MIN_HIGH_RISK_COVERAGE,
+    OBJECTIVE_TOLERANCE,
+)
 
 
 def solve_milp(df, enforce_risk=True):
@@ -61,23 +70,56 @@ def solve_milp(df, enforce_risk=True):
 
     selected = np.rint(result.x).astype(int)
 
-    assert np.allclose(result.x, selected)
-    assert selected.sum() <= MAX_SELECTIONS
-    assert hours @ selected <= MAX_HOURS
+    require(
+        np.isfinite(result.x).all(),
+        "Non-finite solver decisions"
+    )
+
+    require(
+        np.allclose(
+            result.x,
+            selected,
+            atol=1e-6,
+            rtol=0
+        ),
+        "Non-integral solver decisions"
+    )
+
+    require(
+        np.isin(selected, [0, 1]).all(),
+        "Non-binary solver decisions"
+    )
+
+    require(
+        selected.sum() <= MAX_SELECTIONS,
+        "Selection capacity violated"
+    )
+
+    require(
+        hours @ selected <= MAX_HOURS,
+        "Maintenance capacity violated"
+    )
 
     if enforce_risk:
-        assert risk @ selected >= minimum_risk
+
+        require(
+            risk @ selected >= minimum_risk,
+            "Minimum high-risk coverage violated"
+        )
 
     np.testing.assert_allclose(
         benefits @ selected,
         -result.fun,
-        atol=1e-5
+        atol=OBJECTIVE_TOLERANCE,
+        rtol=0
     )
 
     return selected
 
 
 def greedy_selection(df, ranking_column):
+
+    df = df.reset_index(drop=True)
 
     selected = np.zeros(len(df), dtype=int)
 
@@ -155,9 +197,9 @@ def summarize(df, selected, strategy):
 
 def run_optimization():
 
-    df = pd.read_csv(
-        ROOT / "results/economic_candidates.csv"
-    ).reset_index(drop=True)
+    df = load_verified_economic_candidates().reset_index(
+        drop=True
+    )
 
     strategies = {
         "ML probability ranking":
@@ -187,11 +229,17 @@ def run_optimization():
 
     baseline = comparison.iloc[0]["net_benefit"]
 
-    comparison["improvement_vs_ml_pct"] = (
-        100 * (
-            comparison["net_benefit"] - baseline
-        ) / baseline
-    )
+    if baseline > 0:
+
+        comparison["improvement_vs_ml_pct"] = (
+            100 * (
+                comparison["net_benefit"] - baseline
+            ) / baseline
+        )
+
+    else:
+
+        comparison["improvement_vs_ml_pct"] = np.nan
 
     selected = strategies["Risk-constrained MILP"]
 
@@ -211,11 +259,15 @@ def run_optimization():
     )
 
     kpis["improvement_vs_ml_pct"] = (
-        100 * (kpis["net_benefit"] - baseline)
-        / baseline
+        float(
+            100 * (kpis["net_benefit"] - baseline)
+            / baseline
+        )
+        if baseline > 0
+        else None
     )
 
-    output = ROOT / "results"
+    output = RESULTS_DIR
 
     comparison.to_csv(
         output / "verified_strategy_comparison.csv",
@@ -236,7 +288,7 @@ def run_optimization():
         output / "verified_optimization_metrics.json",
         "w"
     ) as f:
-        json.dump(kpis, f, indent=4)
+        json.dump(kpis, f, indent=4, allow_nan=False)
 
     print("\nMILP OPTIMIZATION: PASS")
     print(json.dumps(kpis, indent=4))
