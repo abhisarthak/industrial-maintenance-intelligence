@@ -1,0 +1,29 @@
+===== OPTIMIZATION COMPARISON =====
+Candidates: 174
+Maximum hours: 148
+Maximum selections: 37
+Required high-risk selections: 36
+                      strategy  selected_candidates  maintenance_hours  high_risk_selected  net_benefit  risk_policy_satisfied  runtime_seconds
+        ML probability ranking                   33              148.0                  33 1.938619e+06                  False         0.001794
+              Economic ranking                   29              148.0                  28 1.772663e+06                  False         0.001778
+          Benefit/hour ranking                   37              110.0                  31 1.812323e+06                  False         0.001550
+ Risk-aware probability greedy                   36              148.0                  36 2.050834e+06                   True         0.000493
+    Risk-aware economic greedy                   36              148.0                  36 2.043479e+06                   True         0.000960
+Risk-aware benefit/hour greedy                   37              120.0                  36 1.890760e+06                   True         0.000380
+                 Economic MILP                   37              148.0                  37 2.101517e+06                   True         0.004626
+         Risk-constrained MILP                   37              148.0                  37 2.101517e+06                   True         0.005248
+
+===== FAIR BASELINE COMPARISON =====
+Best risk-aware heuristic: Risk-aware probability greedy
+Heuristic objective: 2050833.85
+MILP objective: 2101517.1
+Absolute improvement: 50683.24
+Relative improvement (%): 2.471348
+
+Protected artifacts: 27
+Original artifacts unchanged: PASS
+All risk-aware heuristics feasible: PASS
+MILP dominance over heuristics: PASS
+Output directory: <LOCAL_WORKSPACE>/pump_optimization_audit_20261224_115628
+
+OPTIMIZATION COMPARISON AUDIT: PASS

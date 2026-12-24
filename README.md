@@ -614,3 +614,49 @@ a production-ready industrial maintenance system.
 M.Tech — Operations Research and Data Analytics
 
 Indian Institute of Technology Kharagpur
+
+## Extended Scientific Verification
+
+The maintained application has been evaluated through
+harmonized model comparison, paired statistical testing,
+fair optimization benchmarking and deterministic
+probability stress testing.
+
+| Verification metric | Result |
+|---|---:|
+| Random Forest accuracy | 88.51% |
+| Random Forest F1 | 89.25% |
+| ROC-AUC | 0.9597 |
+| Modeled net economic benefit | INR 21.02 lakh |
+| Improvement over ML ranking | 8.40% |
+| Improvement over best tested risk-aware heuristic | 2.47% |
+| Minimum portfolio similarity in feasible stress scenarios | 94.74% |
+| Probability stress scenarios | 7 |
+| Automated regression tests | 77 |
+
+The ordinary ML ranking baseline does not satisfy
+the minimum risk coverage policy. The 2.47% comparison
+uses risk-compliant heuristics under identical constraints.
+
+Random Forest achieved the highest observed benchmark
+performance, but its statistical superiority over
+Logistic Regression was not established.
+
+Two probability stress scenarios correctly produced
+infeasibility because mandatory risk coverage exceeded
+available selection capacity.
+
+All economic benefits are modeled estimates, not
+realized industrial savings. Generalization to unseen
+equipment remains limited.
+
+### Verification resources
+
+- [Final verification report](docs/final-verification-report.md)
+- [Reproducible audit scripts](scripts/)
+- [Aggregate experimental evidence](results/audit/)
+- [Dataset attribution](DATA_NOTICE.md)
+
+The project is an experimentally validated research
+application and functional decision-support MVP,
+not a production-ready industrial system.

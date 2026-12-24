@@ -1,0 +1,12 @@
+Prediction alignment: PASS
+Test observations: 174
+Bootstrap replicates: 2000
+reference_model   alternative_model   metric  observed_difference  ci_lower  ci_upper  rf_correct_alt_wrong  rf_wrong_alt_correct  mcnemar_accuracy_p_value  mcnemar_accuracy_adjusted_p_value  bootstrap_replicates  random_seed
+  Random Forest Logistic Regression Accuracy             0.017241 -0.034483  0.074713                    12                     9                  0.663624                           1.000000                  2000           42
+  Random Forest Logistic Regression       F1             0.015468 -0.033653  0.068126                    12                     9                  0.663624                           1.000000                  2000           42
+  Random Forest Logistic Regression  ROC-AUC             0.014762 -0.008608  0.041839                    12                     9                  0.663624                           1.000000                  2000           42
+  Random Forest       Decision Tree Accuracy             0.074713  0.017241  0.137931                    20                     7                  0.019157                           0.038315                  2000           42
+  Random Forest       Decision Tree       F1             0.065248  0.016341  0.118516                    20                     7                  0.019157                           0.038315                  2000           42
+  Random Forest       Decision Tree  ROC-AUC             0.061168  0.029190  0.097913                    20                     7                  0.019157                           0.038315                  2000           42
+
+STATISTICAL AUDIT: COMPLETE
