@@ -191,3 +191,60 @@ than independent physical assets.
 
 The project remains an offline research and
 decision-support prototype.
+
+
+## v1.2.0 Business Decision-Support Verification
+
+### Automated Tests
+
+| Test group | Passed |
+|---|---:|
+| Original regression suite | 32 |
+| Business engine | 29 |
+| Risk precision | 6 |
+| Interactive business dashboard | 10 |
+| Total | 77 |
+
+The combined suite completed successfully in 6.543 seconds
+in the local release audit.
+
+Python dependency integrity and Git diff checks passed.
+
+### Isolated Analytical Reproduction
+
+The complete five-stage analytical pipeline was executed
+using isolated results and model directories.
+
+- Reported analytical stage time: 1.13 seconds.
+- Total measured subprocess and audit time: 3.301 seconds.
+- Generated artifacts: 12.
+- Original protected artifact fingerprints preserved: 41/41.
+- CSV reference comparisons passed: 6/6.
+- JSON reference comparisons passed: 2/2.
+- SHAP images regenerated: 3/3.
+
+The reproduced benchmark retained 37 selected candidates,
+148 maintenance hours, 37 high-risk selections and modeled
+net benefit of INR 2,101,517.10.
+
+### Business Functional Verification
+
+The automated tests cover financial scenario changes,
+pump-specific overrides, infeasible policies, zero capacity,
+repeated submissions, sensitivity analysis, serialization
+and historical result preservation.
+
+Browser exports were also exercised locally.
+
+### Verification Boundaries
+
+The isolated release reproduction starts from existing
+processed acoustic features. The earlier raw-audio feature
+audit remains separate.
+
+The regenerated model binary was not independently compared
+byte-for-byte. SHAP image checks establish successful
+generation, not pixel equality.
+
+These are local research-prototype verification results,
+not independent industrial certification.

@@ -1,5 +1,55 @@
 # Changelog
 
+## v1.2.0 - Interactive Business Decision Intelligence
+
+### Added
+
+- Configurable financial and operational scenario modeling.
+- Pump-identifier-specific cost overrides.
+- In-memory business maintenance planning service.
+- Dynamic comparison of five maintenance strategies.
+- Risk-policy compliance and infeasibility diagnostics.
+- Maintenance capacity sensitivity analysis.
+- Incremental modeled benefit per added maintenance hour.
+- Interactive Business Planner as the default dashboard tab.
+- Human-readable INR formatting.
+- Maintenance plan, strategy comparison, assumptions and
+  sensitivity exports.
+- Business case study, user guide and mathematical model.
+- Twenty-nine business engine tests.
+- Six numerical precision regression tests.
+- Ten interactive dashboard tests.
+
+### Fixed
+
+- Floating-point ceiling errors in minimum risk requirements.
+- Consistent risk requirement calculation across services.
+- Explicit handling of infeasible business recommendations.
+- Portable application paths in interactive dashboard tests.
+- Separation of applied scenario assumptions from
+  unsubmitted widget values.
+
+### Verified
+
+- All 77 automated tests passed in one execution.
+- No broken Python dependency requirements.
+- All five analytical pipeline stages reproduced.
+- Six CSV and two JSON reference artifacts matched.
+- Three SHAP images regenerated.
+- All 41 protected original artifact fingerprints preserved.
+- Default modeled net benefit remained INR 2,101,517.10.
+- Default improvement over ML ranking remained 8.40%.
+- Interactive scenario and export serialization tests passed.
+
+### Limitations
+
+- No validated industrial failure probability or savings.
+- Weak generalization to unseen pump identifiers.
+- Recording-level candidates are not independent assets.
+- Scenario sensitivity is not causal evidence.
+- Local research prototype; no production deployment claim.
+
+
 ## v1.1.0 - Reproducibility and Analytical Integrity
 
 ### Added

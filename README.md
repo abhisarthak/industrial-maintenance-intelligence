@@ -1,8 +1,38 @@
-# Industrial Pump Condition Monitoring & Maintenance Optimization
+# Industrial Pump Condition Monitoring & Maintenance Decision Intelligence
+
+**Release v1.2.0 | Interactive Business Decision Support**
+
+Machine Learning · Explainable AI · Economic Modeling ·
+Operations Research · Business Analytics
 
 An explainable machine learning and operations research
 decision-support system for acoustic condition monitoring
 and resource-constrained maintenance prioritization.
+
+## Business Value at a Glance
+
+| Business indicator | Verified benchmark |
+|---|---:|
+| Modeled net economic benefit | INR 2,101,517.10 |
+| Improvement over ML probability ranking | 8.40% |
+| Maintenance capacity utilization | 100% |
+| Selected abnormal recordings | 36 of 37 selections |
+| Automated regression tests | 77/77 passed |
+
+The interactive application enables maintenance planners to
+evaluate financial assumptions, resource constraints and
+mandatory risk policies before allocating maintenance resources.
+
+These are modeled research-scenario results, not realized
+industrial savings.
+
+### Explore the Project
+
+- [Business Case Study](docs/business-case-study.md)
+- [Business User Guide](docs/business-user-guide.md)
+- [Mathematical Business Model](docs/business-model.md)
+- [Technical Verification](docs/verification-report.md)
+- [Dataset Attribution](DATA_NOTICE.md)
 
 ## 1. Business Problem
 
@@ -42,7 +72,10 @@ optimization into a unified maintenance decision framework.
 | Analytical regression tests | 13 passed |
 | Dashboard integration tests | 4 passed |
 | Additional integrity tests | 15 passed |
-| Total automated tests | 32/32 passed |
+| Business engine tests | 29 passed |
+| Numerical precision tests | 6 passed |
+| Interactive business dashboard tests | 10 passed |
+| Total automated tests | 77/77 passed |
 | Acoustic feature values verified | 15,624/15,624 |
 | Unseen-pump pooled accuracy | 54.15% |
 | Unseen-pump pooled ROC-AUC | 0.6231 |
@@ -68,6 +101,15 @@ flowchart TD
     G --> L[Streamlit Dashboard]
     K --> L
     J --> L
+    M[Business Scenario Inputs] --> N[Interactive Business Planner]
+    F --> N
+    H --> N
+    N --> O[Dynamic Economic Modeling]
+    O --> P[Risk-Constrained Optimization]
+    P --> Q[Capacity Sensitivity Analysis]
+    P --> R[Business Recommendations and Exports]
+    Q --> R
+    R --> L
 ```
 
 ## 4. Dataset and Acoustic Features
@@ -277,6 +319,44 @@ risk-coverage requirement does not reduce the optimum.
 
 ## 10. Streamlit Decision-Support Dashboard
 
+### Interactive Business Planner — v1.2.0
+
+The default application tab supports:
+
+- Configurable global financial assumptions.
+- Pump-identifier-specific financial overrides.
+- Maintenance-hour and intervention-count constraints.
+- Configurable high-risk probability thresholds.
+- Mandatory high-risk coverage policies.
+- Dynamic comparison of five maintenance strategies.
+- Explicit infeasibility diagnostics.
+- Risk-constrained maintenance recommendations.
+- Capacity sensitivity and incremental economic value.
+- CSV and JSON report downloads.
+
+The application separates the interactive business scenario
+from the verified historical analytical benchmark.
+
+### Example Business Scenarios
+
+| Parameter | Default | Alternative |
+|---|---:|---:|
+| Base failure consequence (INR) | 50,000 | 150,000 |
+| Base maintenance cost (INR) | 6,000 | 12,000 |
+| Available hours | 148 | 200 |
+| Maximum selections | 37 | 45 |
+| High-risk threshold | 80% | 85% |
+| Minimum high-risk coverage | 60% | 70% |
+| Selected candidates | 37 | 45 |
+| Modeled net benefit (INR) | 2,101,517.10 | 8,065,065.15 |
+| Improvement over scenario ML ranking | 8.40% | 1.79% |
+
+The alternative scenario uses different financial assumptions
+and operational constraints. Its larger modeled objective is
+not evidence of an equivalent increase in actual savings.
+
+### Historical Results and ML Explainability
+
 The dashboard presents:
 
 - Executive maintenance KPIs
@@ -289,8 +369,10 @@ The dashboard presents:
 - Global and local SHAP explanations
 - Economic assumptions and research limitations
 
-The dashboard consumes verified analytical outputs
-rather than maintaining separate result calculations.
+The historical dashboard consumes verified analytical outputs.
+The interactive planner reuses the maintained economic and
+optimization engines to evaluate new scenarios in memory,
+without overwriting the historical result files.
 
 It resolves the latest successfully published local run
 and verifies artifact fingerprints. If no local run is
@@ -322,11 +404,20 @@ src/
     generalization.py
     pipeline.py
     publication.py
+    business_config.py
+    business_planner.py
+    business_dashboard.py
+    dashboard_formatting.py
+    sensitivity.py
+    sensitivity_dashboard.py
 
 tests/
     test_pipeline.py
     test_dashboard.py
     test_integrity.py
+    test_business_engine.py
+    test_risk_precision.py
+    test_business_dashboard.py
 
 notebooks/
     app.py
@@ -337,6 +428,9 @@ docs/
     generalization-evaluation.md
     reproducibility.md
     development-history.md
+    business-case-study.md
+    business-user-guide.md
+    business-model.md
     legacy/
 
 results/       # historical reference results
@@ -435,12 +529,24 @@ The maintained implementation provides:
 - SHA-256 artifact fingerprints
 - Staged execution and atomic publication
 - Tested failure recovery and corruption detection
-- 32 automated regression tests
+- Configurable business scenarios and financial overrides
+- Centralized decimal-based risk requirement calculation
+- Interactive application and serialization regression tests
+- Capacity sensitivity and feasibility validation
+- 77 automated regression tests
 
 The processed-feature analytical pipeline completed
 three consecutive local runs in 1.28, 1.13 and 1.18 seconds.
 
 These runtimes exclude raw-audio feature extraction.
+
+The v1.2.0 isolated release audit reproduced all five
+analytical stages in 1.13 seconds of reported stage time
+(3.301 seconds including subprocess and audit overhead).
+
+All 41 protected original artifacts retained their SHA-256
+fingerprints. Six CSV and two JSON reference artifacts
+matched within the specified numerical tolerances.
 
 ## 14. Research Limitations
 
@@ -461,6 +567,13 @@ These runtimes exclude raw-audio feature extraction.
 - Financial benefits have not been validated
   through industrial deployment.
 - The dashboard is an offline research prototype.
+- Pump-specific overrides apply to existing recording groups,
+  not independently validated physical assets.
+- Modeled benefits implicitly assume maintenance prevents
+  the modeled loss; maintenance efficacy is not validated.
+- Sensitivity results apply to the tested capacity levels.
+- The application does not perform live acoustic inference,
+  work-order scheduling or production asset management.
 
 ## 15. Historical Development
 
@@ -481,6 +594,10 @@ Python, NumPy, Pandas, SciPy, scikit-learn, Librosa,
 SHAP, Matplotlib, Seaborn, Streamlit, Joblib, Git.
 
 ## 17. Verification and Release Documentation
+
+- [Business Case Study](docs/business-case-study.md)
+- [Business User Guide](docs/business-user-guide.md)
+- [Mathematical Business Model](docs/business-model.md)
 
 - [Verification Report](docs/verification-report.md)
 - [Generalization Evaluation](docs/generalization-evaluation.md)

@@ -100,381 +100,413 @@ st.caption(
 )
 
 
-# =====================================================
-# EXECUTIVE SUMMARY
-# =====================================================
+business_tab, historical_tab, technical_tab = st.tabs([
+    "Business Planner",
+    "Historical Results",
+    "ML & Explainability",
+])
 
-st.header("Executive Summary")
+with business_tab:
+    # =====================================================
+    # INTERACTIVE BUSINESS MAINTENANCE PLANNER
+    # =====================================================
 
-c1, c2, c3, c4 = st.columns(4)
+    from src.business_dashboard import render_business_planner
+    from src.publication import resolve_published_results
 
-c1.metric(
-    "Candidate recordings",
-    len(candidates)
-)
+    st.divider()
 
-c2.metric(
-    "Selected candidates",
-    kpis["selected_candidates"]
-)
+    try:
+        business_results_dir = resolve_published_results()
 
-c3.metric(
-    "Maintenance hours",
-    f"{kpis['maintenance_hours']:.0f}/{MAX_HOURS}"
-)
+        business_candidates = pd.read_csv(
+            business_results_dir / "economic_candidates.csv"
+        )
 
-c4.metric(
-    "Capacity utilization",
-    f"{kpis['capacity_utilization_pct']:.1f}%"
-)
+    except (OSError, ValueError, RuntimeError) as exc:
+        st.error(f"Business candidate data unavailable: {exc}")
 
-c1, c2, c3, c4 = st.columns(4)
+    else:
+        render_business_planner(business_candidates)
 
-c1.metric(
-    "Expected loss proxy",
-    f"₹{kpis['expected_loss_proxy']:,.0f}"
-)
+with historical_tab:
+    # =====================================================
+    # EXECUTIVE SUMMARY
+    # =====================================================
 
-c2.metric(
-    "Modeled maintenance cost",
-    f"₹{kpis['maintenance_cost']:,.0f}"
-)
+    st.header("Executive Summary")
 
-c3.metric(
-    "Modeled net benefit",
-    f"₹{kpis['net_benefit']:,.0f}"
-)
+    c1, c2, c3, c4 = st.columns(4)
 
-c4.metric(
-    "Improvement vs ML ranking",
-    (
-        f"{kpis['improvement_vs_ml_pct']:.2f}%"
-        if kpis["improvement_vs_ml_pct"] is not None
-        else "N/A"
-    )
-)
-
-c1, c2, c3, c4 = st.columns(4)
-
-c1.metric(
-    "Selection precision",
-    f"{kpis['selection_precision_pct']:.2f}%"
-)
-
-c2.metric(
-    "Abnormality coverage",
-    f"{kpis['abnormal_coverage_pct']:.2f}%"
-)
-
-c3.metric(
-    "High-risk coverage",
-    f"{kpis['high_risk_coverage_pct']:.2f}%"
-)
-
-c4.metric(
-    "Modeled benefit/hour",
-    f"₹{kpis['benefit_per_hour']:,.0f}"
-)
-
-
-# =====================================================
-# MODEL PERFORMANCE
-# =====================================================
-
-st.divider()
-st.header("Machine Learning Performance")
-
-c1, c2, c3, c4, c5 = st.columns(5)
-
-c1.metric(
-    "Accuracy",
-    f"{metrics['accuracy']:.2%}"
-)
-
-c2.metric(
-    "Precision",
-    f"{metrics['precision']:.2%}"
-)
-
-c3.metric(
-    "Recall",
-    f"{metrics['recall']:.2%}"
-)
-
-c4.metric(
-    "F1 score",
-    f"{metrics['f1']:.2%}"
-)
-
-c5.metric(
-    "ROC-AUC",
-    f"{metrics['roc_auc']:.4f}"
-)
-
-matrix = pd.DataFrame(
-    metrics["confusion_matrix"],
-    index=["Actual normal", "Actual abnormal"],
-    columns=["Predicted normal", "Predicted abnormal"]
-)
-
-c1, c2 = st.columns(2)
-
-with c1:
-    st.subheader("Confusion Matrix")
-    st.dataframe(matrix)
-
-with c2:
-    st.subheader("Probability Evaluation")
-    st.write(
-        "Brier score:",
-        round(metrics["brier_score"], 4)
-    )
-    st.write(
-        "Log loss:",
-        round(metrics["log_loss"], 4)
-    )
-    st.write(
-        "Classification threshold:",
-        metrics["threshold"]
+    c1.metric(
+        "Candidate recordings",
+        len(candidates)
     )
 
-st.caption(
-    "Historical recording-level test split. "
-    "Generalization to unseen pumps has not been established."
-)
-
-
-# =====================================================
-# STRATEGY COMPARISON
-# =====================================================
-
-st.divider()
-st.header("Maintenance Strategy Comparison")
-
-st.success(
-    "Risk-constrained MILP satisfies the scenario's "
-    "maintenance capacity and high-risk coverage requirements."
-)
-
-strategy_display = strategies[
-    [
-        "strategy",
-        "selected_candidates",
-        "maintenance_hours",
-        "abnormal_selected",
-        "abnormal_coverage_pct",
-        "net_benefit",
-        "improvement_vs_ml_pct"
-    ]
-].rename(columns={
-    "strategy": "Strategy",
-    "selected_candidates": "Selected candidates",
-    "maintenance_hours": "Hours",
-    "abnormal_selected": "Abnormal selected",
-    "abnormal_coverage_pct": "Abnormality coverage (%)",
-    "net_benefit": "Modeled net benefit (₹)",
-    "improvement_vs_ml_pct": "Improvement vs ML (%)"
-})
-
-st.dataframe(
-    strategy_display.round(2),
-    hide_index=True,
-    width="stretch"
-)
-
-c1, c2 = st.columns(2)
-
-with c1:
-    st.subheader("Modeled Net Benefit")
-    st.bar_chart(
-        strategies.set_index("strategy")["net_benefit"]
+    c2.metric(
+        "Selected candidates",
+        kpis["selected_candidates"]
     )
 
-with c2:
-    st.subheader("Observed Abnormality Coverage")
-    st.bar_chart(
-        strategies.set_index("strategy")[
-            "abnormal_coverage_pct"
+    c3.metric(
+        "Maintenance hours",
+        f"{kpis['maintenance_hours']:.0f}/{MAX_HOURS}"
+    )
+
+    c4.metric(
+        "Capacity utilization",
+        f"{kpis['capacity_utilization_pct']:.1f}%"
+    )
+
+    c1, c2, c3, c4 = st.columns(4)
+
+    c1.metric(
+        "Expected loss proxy",
+        f"₹{kpis['expected_loss_proxy']:,.0f}"
+    )
+
+    c2.metric(
+        "Modeled maintenance cost",
+        f"₹{kpis['maintenance_cost']:,.0f}"
+    )
+
+    c3.metric(
+        "Modeled net benefit",
+        f"₹{kpis['net_benefit']:,.0f}"
+    )
+
+    c4.metric(
+        "Improvement vs ML ranking",
+        (
+            f"{kpis['improvement_vs_ml_pct']:.2f}%"
+            if kpis["improvement_vs_ml_pct"] is not None
+            else "N/A"
+        )
+    )
+
+    c1, c2, c3, c4 = st.columns(4)
+
+    c1.metric(
+        "Selection precision",
+        f"{kpis['selection_precision_pct']:.2f}%"
+    )
+
+    c2.metric(
+        "Abnormality coverage",
+        f"{kpis['abnormal_coverage_pct']:.2f}%"
+    )
+
+    c3.metric(
+        "High-risk coverage",
+        f"{kpis['high_risk_coverage_pct']:.2f}%"
+    )
+
+    c4.metric(
+        "Modeled benefit/hour",
+        f"₹{kpis['benefit_per_hour']:,.0f}"
+    )
+
+
+
+    # =====================================================
+    # STRATEGY COMPARISON
+    # =====================================================
+
+    st.divider()
+    st.header("Maintenance Strategy Comparison")
+
+    st.success(
+        "Risk-constrained MILP satisfies the scenario's "
+        "maintenance capacity and high-risk coverage requirements."
+    )
+
+    strategy_display = strategies[
+        [
+            "strategy",
+            "selected_candidates",
+            "maintenance_hours",
+            "abnormal_selected",
+            "abnormal_coverage_pct",
+            "net_benefit",
+            "improvement_vs_ml_pct"
         ]
-    )
-
-st.caption(
-    "Economic MILP and risk-constrained MILP achieve "
-    "the same objective in this historical scenario."
-)
-
-
-# =====================================================
-# MAINTENANCE PORTFOLIO
-# =====================================================
-
-st.divider()
-st.header("Selected Maintenance Portfolio")
-
-c1, c2, c3 = st.columns(3)
-
-c1.metric(
-    "Selected abnormal recordings",
-    int(portfolio["actual_abnormal"].sum())
-)
-
-c2.metric(
-    "Mean abnormal probability",
-    f"{portfolio['p_abnormal'].mean():.2%}"
-)
-
-c3.metric(
-    "Mean acoustic severity",
-    f"{portfolio['condition_severity'].mean():.2f}"
-)
-
-st.subheader("Selected Portfolio Risk Distribution")
-
-risk_edges = sorted({
-    0.0,
-    0.2,
-    0.4,
-    0.6,
-    HIGH_RISK_THRESHOLD,
-    1.0,
-})
-
-risk_labels = [
-    f"[{left:.2f}, {right:.2f}"
-    + ("]" if right == 1.0 else ")")
-    for left, right in zip(
-        risk_edges[:-1], risk_edges[1:]
-    )
-]
-
-risk_edges[-1] = np.nextafter(1.0, np.inf)
-
-distribution = pd.cut(
-    portfolio["p_abnormal"],
-    bins=risk_edges,
-    labels=risk_labels,
-    right=False,
-    include_lowest=True
-).value_counts().sort_index()
-
-distribution.index = distribution.index.astype(str)
-
-st.bar_chart(distribution)
-
-pump_filter = st.multiselect(
-    "Filter by pump identifier",
-    sorted(portfolio["Pump_ID"].unique()),
-    default=sorted(portfolio["Pump_ID"].unique())
-)
-
-filtered = portfolio[
-    portfolio["Pump_ID"].isin(pump_filter)
-].copy()
-
-columns = {
-    "recording_index": "Recording index",
-    "Pump_ID": "Pump identifier",
-    "Filename": "Audio filename",
-    "Condition": "Observed condition",
-    "p_abnormal": "Abnormal probability",
-    "maintenance_hours": "Maintenance hours",
-    "condition_severity": "Acoustic severity",
-    "failure_cost": "Assumed failure cost (₹)",
-    "maintenance_cost": "Maintenance cost (₹)",
-    "expected_net_benefit": "Modeled net benefit (₹)",
-    "benefit_per_hour": "Benefit/hour (₹)"
-}
-
-st.dataframe(
-    filtered[list(columns)].rename(
-        columns=columns
-    ).round(3),
-    hide_index=True,
-    width="stretch"
-)
-
-st.download_button(
-    "Download verified maintenance portfolio",
-    data=portfolio.to_csv(index=False).encode("utf-8"),
-    file_name="verified_maintenance_portfolio.csv",
-    mime="text/csv"
-)
-
-
-# =====================================================
-# EXPLAINABLE AI
-# =====================================================
-
-st.divider()
-st.header("Explainable AI — SHAP")
-
-explanation_dir = RESULTS / "explainability"
-
-importance_path = (
-    explanation_dir / "shap_feature_importance.csv"
-)
-
-if importance_path.exists():
-
-    importance = pd.read_csv(importance_path)
+    ].rename(columns={
+        "strategy": "Strategy",
+        "selected_candidates": "Selected candidates",
+        "maintenance_hours": "Hours",
+        "abnormal_selected": "Abnormal selected",
+        "abnormal_coverage_pct": "Abnormality coverage (%)",
+        "net_benefit": "Modeled net benefit (₹)",
+        "improvement_vs_ml_pct": "Improvement vs ML (%)"
+    })
 
     st.dataframe(
-        importance.round(6),
+        strategy_display.round(2),
         hide_index=True,
         width="stretch"
     )
 
-for filename, caption in [
-    (
-        "abnormal_shap_importance.png",
-        "Global abnormal-class feature importance"
-    ),
-    (
-        "abnormal_shap_beeswarm.png",
-        "Direction and distribution of SHAP contributions"
-    ),
-    (
-        "abnormal_shap_waterfall.png",
-        "Local abnormal-class prediction explanation"
-    ),
-]:
+    c1, c2 = st.columns(2)
 
-    path = explanation_dir / filename
+    with c1:
+        st.subheader("Modeled Net Benefit")
+        st.bar_chart(
+            strategies.set_index("strategy")["net_benefit"]
+        )
 
-    if path.exists():
-        st.image(
-            str(path),
-            caption=caption,
+    with c2:
+        st.subheader("Observed Abnormality Coverage")
+        st.bar_chart(
+            strategies.set_index("strategy")[
+                "abnormal_coverage_pct"
+            ]
+        )
+
+    st.caption(
+        "Economic MILP and risk-constrained MILP achieve "
+        "the same objective in this historical scenario."
+    )
+
+
+    # =====================================================
+    # MAINTENANCE PORTFOLIO
+    # =====================================================
+
+    st.divider()
+    st.header("Selected Maintenance Portfolio")
+
+    c1, c2, c3 = st.columns(3)
+
+    c1.metric(
+        "Selected abnormal recordings",
+        int(portfolio["actual_abnormal"].sum())
+    )
+
+    c2.metric(
+        "Mean abnormal probability",
+        f"{portfolio['p_abnormal'].mean():.2%}"
+    )
+
+    c3.metric(
+        "Mean acoustic severity",
+        f"{portfolio['condition_severity'].mean():.2f}"
+    )
+
+    st.subheader("Selected Portfolio Risk Distribution")
+
+    risk_edges = sorted({
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        HIGH_RISK_THRESHOLD,
+        1.0,
+    })
+
+    risk_labels = [
+        f"[{left:.2f}, {right:.2f}"
+        + ("]" if right == 1.0 else ")")
+        for left, right in zip(
+            risk_edges[:-1], risk_edges[1:]
+        )
+    ]
+
+    risk_edges[-1] = np.nextafter(1.0, np.inf)
+
+    distribution = pd.cut(
+        portfolio["p_abnormal"],
+        bins=risk_edges,
+        labels=risk_labels,
+        right=False,
+        include_lowest=True
+    ).value_counts().sort_index()
+
+    distribution.index = distribution.index.astype(str)
+
+    st.bar_chart(distribution)
+
+    pump_filter = st.multiselect(
+        "Filter by pump identifier",
+        sorted(portfolio["Pump_ID"].unique()),
+        default=sorted(portfolio["Pump_ID"].unique())
+    )
+
+    filtered = portfolio[
+        portfolio["Pump_ID"].isin(pump_filter)
+    ].copy()
+
+    columns = {
+        "recording_index": "Recording index",
+        "Pump_ID": "Pump identifier",
+        "Filename": "Audio filename",
+        "Condition": "Observed condition",
+        "p_abnormal": "Abnormal probability",
+        "maintenance_hours": "Maintenance hours",
+        "condition_severity": "Acoustic severity",
+        "failure_cost": "Assumed failure cost (₹)",
+        "maintenance_cost": "Maintenance cost (₹)",
+        "expected_net_benefit": "Modeled net benefit (₹)",
+        "benefit_per_hour": "Benefit/hour (₹)"
+    }
+
+    st.dataframe(
+        filtered[list(columns)].rename(
+            columns=columns
+        ).round(3),
+        hide_index=True,
+        width="stretch"
+    )
+
+    st.download_button(
+        "Download verified maintenance portfolio",
+        data=portfolio.to_csv(index=False).encode("utf-8"),
+        file_name="verified_maintenance_portfolio.csv",
+        mime="text/csv"
+    )
+
+with technical_tab:
+    # =====================================================
+    # MODEL PERFORMANCE
+    # =====================================================
+
+    st.divider()
+    st.header("Machine Learning Performance")
+
+    c1, c2, c3, c4, c5 = st.columns(5)
+
+    c1.metric(
+        "Accuracy",
+        f"{metrics['accuracy']:.2%}"
+    )
+
+    c2.metric(
+        "Precision",
+        f"{metrics['precision']:.2%}"
+    )
+
+    c3.metric(
+        "Recall",
+        f"{metrics['recall']:.2%}"
+    )
+
+    c4.metric(
+        "F1 score",
+        f"{metrics['f1']:.2%}"
+    )
+
+    c5.metric(
+        "ROC-AUC",
+        f"{metrics['roc_auc']:.4f}"
+    )
+
+    matrix = pd.DataFrame(
+        metrics["confusion_matrix"],
+        index=["Actual normal", "Actual abnormal"],
+        columns=["Predicted normal", "Predicted abnormal"]
+    )
+
+    c1, c2 = st.columns(2)
+
+    with c1:
+        st.subheader("Confusion Matrix")
+        st.dataframe(matrix)
+
+    with c2:
+        st.subheader("Probability Evaluation")
+        st.write(
+            "Brier score:",
+            round(metrics["brier_score"], 4)
+        )
+        st.write(
+            "Log loss:",
+            round(metrics["log_loss"], 4)
+        )
+        st.write(
+            "Classification threshold:",
+            metrics["threshold"]
+        )
+
+    st.caption(
+        "Historical recording-level test split. "
+        "Generalization to unseen pumps has not been established."
+    )
+
+
+
+    # =====================================================
+    # EXPLAINABLE AI
+    # =====================================================
+
+    st.divider()
+    st.header("Explainable AI — SHAP")
+
+    explanation_dir = RESULTS / "explainability"
+
+    importance_path = (
+        explanation_dir / "shap_feature_importance.csv"
+    )
+
+    if importance_path.exists():
+
+        importance = pd.read_csv(importance_path)
+
+        st.dataframe(
+            importance.round(6),
+            hide_index=True,
             width="stretch"
         )
 
+    for filename, caption in [
+        (
+            "abnormal_shap_importance.png",
+            "Global abnormal-class feature importance"
+        ),
+        (
+            "abnormal_shap_beeswarm.png",
+            "Direction and distribution of SHAP contributions"
+        ),
+        (
+            "abnormal_shap_waterfall.png",
+            "Local abnormal-class prediction explanation"
+        ),
+    ]:
 
-# =====================================================
-# ASSUMPTIONS AND LIMITATIONS
-# =====================================================
+        path = explanation_dir / filename
 
-st.divider()
+        if path.exists():
+            st.image(
+                str(path),
+                caption=caption,
+                width="stretch"
+            )
 
-with st.expander("Scenario assumptions and limitations"):
 
-    st.markdown(f"""
-    - Maximum selected candidates: {MAX_SELECTIONS}.
-    - Maintenance capacity: {MAX_HOURS} hours.
-    - High-risk threshold: abnormal probability >= {HIGH_RISK_THRESHOLD:.2f}.
-    - Minimum high-risk coverage: {MIN_HIGH_RISK_COVERAGE:.0%}.
-    - Base failure consequence: ₹{BASE_FAILURE_COST:,}.
-    - Base maintenance cost: ₹{BASE_MAINTENANCE_COST:,}.
-    - Severity is a candidate-relative acoustic distance.
-    - Abnormal probability is not a validated future
-      failure probability.
-    - Costs and maintenance durations are scenario
-      assumptions, not measured industrial expenses.
-    - The dashboard displays offline analytical results.
-    - Live inference and unseen-pump validation are
-      outside the verified baseline.
-    """)
+    # =====================================================
+    # ASSUMPTIONS AND LIMITATIONS
+    # =====================================================
 
-st.caption(
-    "Industrial Pump Condition Monitoring | "
-    "Machine Learning + Explainable AI + Operations Research"
-)
+    st.divider()
+
+    with st.expander("Scenario assumptions and limitations"):
+
+        st.markdown(f"""
+        - Maximum selected candidates: {MAX_SELECTIONS}.
+        - Maintenance capacity: {MAX_HOURS} hours.
+        - High-risk threshold: abnormal probability >= {HIGH_RISK_THRESHOLD:.2f}.
+        - Minimum high-risk coverage: {MIN_HIGH_RISK_COVERAGE:.0%}.
+        - Base failure consequence: ₹{BASE_FAILURE_COST:,}.
+        - Base maintenance cost: ₹{BASE_MAINTENANCE_COST:,}.
+        - Severity is a candidate-relative acoustic distance.
+        - Abnormal probability is not a validated future
+          failure probability.
+        - Costs and maintenance durations are scenario
+          assumptions, not measured industrial expenses.
+        - The dashboard displays offline analytical results.
+        - Live inference and unseen-pump validation are
+          outside the verified baseline.
+        """)
+
+    st.caption(
+        "Industrial Pump Condition Monitoring | "
+        "Machine Learning + Explainable AI + Operations Research"
+    )

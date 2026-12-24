@@ -29,21 +29,78 @@ from src.config import (
 )
 
 
-def solve_milp(df, enforce_risk=True):
+from src.business_config import (
+    BusinessScenario,
+    DEFAULT_SCENARIO,
+    required_high_risk_selections,
+)
+
+
+class InfeasibleScenarioError(RuntimeError):
+    """The requested maintenance policy is infeasible."""
+
+
+def solve_milp(
+    df,
+    enforce_risk=True,
+    scenario=DEFAULT_SCENARIO,
+):
+
+    if not isinstance(scenario, BusinessScenario):
+        raise TypeError("Expected a BusinessScenario")
 
     n = len(df)
+
+    if n == 0:
+        return np.zeros(0, dtype=int)
 
     benefits = df["expected_net_benefit"].to_numpy()
     hours = df["maintenance_hours"].to_numpy()
     risk = df["high_risk"].to_numpy()
 
-    minimum_risk = math.ceil(
-        MIN_HIGH_RISK_COVERAGE * risk.sum()
+    if not np.isfinite(
+        np.column_stack([benefits, hours, risk])
+    ).all():
+        raise ValueError("Non-finite optimization inputs")
+
+    if not (hours > 0).all():
+        raise ValueError("Maintenance hours must be positive")
+
+    if not np.isin(risk, [0, 1]).all():
+        raise ValueError("Invalid high-risk indicators")
+
+    minimum_risk = required_high_risk_selections(
+        scenario.min_high_risk_coverage,
+        int(risk.sum()),
     )
+
+    if enforce_risk:
+
+        if minimum_risk > scenario.max_selections:
+            raise InfeasibleScenarioError(
+                f"Required high-risk selections: {minimum_risk}; "
+                f"available slots: {scenario.max_selections}"
+            )
+
+        minimum_hours = np.sort(
+            hours[risk == 1]
+        )[:minimum_risk].sum()
+
+        if minimum_hours > scenario.max_hours + 1e-8:
+            raise InfeasibleScenarioError(
+                f"Minimum required hours: {minimum_hours:.2f}; "
+                f"available hours: {scenario.max_hours:.2f}"
+            )
+
+    if scenario.max_selections == 0 or scenario.max_hours == 0:
+        return np.zeros(n, dtype=int)
 
     rows = [np.ones(n), hours]
     lower = [-np.inf, -np.inf]
-    upper = [MAX_SELECTIONS, MAX_HOURS]
+    upper = [
+        scenario.max_selections,
+        scenario.max_hours,
+    ]
 
     if enforce_risk:
         rows.append(risk)
@@ -66,7 +123,14 @@ def solve_milp(df, enforce_risk=True):
     )
 
     if not result.success:
+
+        if result.status == 2:
+            raise InfeasibleScenarioError(result.message)
+
         raise RuntimeError(result.message)
+
+    if result.x is None or not np.isfinite(result.x).all():
+        raise RuntimeError("Invalid solver solution")
 
     selected = np.rint(result.x).astype(int)
 
@@ -91,12 +155,12 @@ def solve_milp(df, enforce_risk=True):
     )
 
     require(
-        selected.sum() <= MAX_SELECTIONS,
+        selected.sum() <= scenario.max_selections,
         "Selection capacity violated"
     )
 
     require(
-        hours @ selected <= MAX_HOURS,
+        hours @ selected <= scenario.max_hours + 1e-8,
         "Maintenance capacity violated"
     )
 
@@ -117,14 +181,18 @@ def solve_milp(df, enforce_risk=True):
     return selected
 
 
-def greedy_selection(df, ranking_column):
+def greedy_selection(
+    df,
+    ranking_column,
+    scenario=DEFAULT_SCENARIO,
+):
 
     df = df.reset_index(drop=True)
 
     selected = np.zeros(len(df), dtype=int)
 
-    remaining_hours = MAX_HOURS
-    remaining_slots = MAX_SELECTIONS
+    remaining_hours = scenario.max_hours
+    remaining_slots = scenario.max_selections
 
     ranked = df.sort_values(
         ranking_column,
@@ -142,7 +210,7 @@ def greedy_selection(df, ranking_column):
 
         hours = row["maintenance_hours"]
 
-        if hours <= remaining_hours:
+        if hours <= remaining_hours + 1e-8:
             selected[i] = 1
             remaining_hours -= hours
             remaining_slots -= 1
@@ -150,7 +218,12 @@ def greedy_selection(df, ranking_column):
     return selected
 
 
-def summarize(df, selected, strategy):
+def summarize(
+    df,
+    selected,
+    strategy,
+    scenario=DEFAULT_SCENARIO,
+):
 
     portfolio = df.loc[selected == 1]
 
@@ -189,7 +262,8 @@ def summarize(df, selected, strategy):
             100 * high_risk / total_risk
             if total_risk else 0,
         "capacity_utilization_pct":
-            100 * hours / MAX_HOURS,
+            100 * hours / scenario.max_hours
+            if scenario.max_hours else 0,
         "benefit_per_hour":
             net_benefit / hours if hours else 0,
     }
