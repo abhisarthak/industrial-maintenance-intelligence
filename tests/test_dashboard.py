@@ -30,7 +30,7 @@ class TestDashboard(unittest.TestCase):
 
         self.assertEqual(
             self.app.title[0].value,
-            "Industrial Pump Maintenance Decision Support"
+            "Industrial Maintenance Intelligence"
         )
 
     def test_dashboard_kpis(self):

@@ -1,0 +1,323 @@
+test_capacity_sensitivity_and_reset (test_business_dashboard.TestBusinessDashboard.test_capacity_sensitivity_and_reset) ... 2026-12-24 11:50:57.261 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-24 11:50:58.210 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-24 11:50:58.213 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'` or specify an integer width.
+2026-12-24 11:50:58.216 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-24 11:50:58.217 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-24 11:50:58.394 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-24 11:50:58.397 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'` or specify an integer width.
+2026-12-24 11:50:58.399 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-24 11:50:58.400 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-24 11:50:58.724 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-24 11:50:58.727 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'` or specify an integer width.
+2026-12-24 11:50:58.729 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-24 11:50:58.730 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+ok
+test_custom_financial_scenario (test_business_dashboard.TestBusinessDashboard.test_custom_financial_scenario) ... 2026-12-24 11:50:58.906 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-24 11:50:59.222 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-24 11:50:59.224 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'` or specify an integer width.
+2026-12-24 11:50:59.227 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-24 11:50:59.227 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+ok
+test_default_business_scenario (test_business_dashboard.TestBusinessDashboard.test_default_business_scenario) ... 2026-12-24 11:50:59.387 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-24 11:50:59.672 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-24 11:50:59.675 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'` or specify an integer width.
+2026-12-24 11:50:59.677 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-24 11:50:59.678 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+ok
+test_equipment_specific_costs (test_business_dashboard.TestBusinessDashboard.test_equipment_specific_costs) ... 2026-12-24 11:50:59.838 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-24 11:51:00.133 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-24 11:51:00.135 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'` or specify an integer width.
+2026-12-24 11:51:00.138 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-24 11:51:00.138 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+ok
+test_export_payload_round_trip (test_business_dashboard.TestBusinessDashboard.test_export_payload_round_trip) ... 2026-12-24 11:51:00.297 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-24 11:51:00.580 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-24 11:51:00.583 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'` or specify an integer width.
+2026-12-24 11:51:00.585 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-24 11:51:00.585 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+ok
+test_historical_results_preserved (test_business_dashboard.TestBusinessDashboard.test_historical_results_preserved) ... 2026-12-24 11:51:00.745 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-24 11:51:01.033 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-24 11:51:01.035 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'` or specify an integer width.
+2026-12-24 11:51:01.038 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-24 11:51:01.038 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+ok
+test_infeasible_risk_policy (test_business_dashboard.TestBusinessDashboard.test_infeasible_risk_policy) ... 2026-12-24 11:51:01.197 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-24 11:51:01.473 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-24 11:51:01.475 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'` or specify an integer width.
+ok
+test_initial_application (test_business_dashboard.TestBusinessDashboard.test_initial_application) ... 2026-12-24 11:51:01.632 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_repeated_scenario_submission (test_business_dashboard.TestBusinessDashboard.test_repeated_scenario_submission) ... 2026-12-24 11:51:01.882 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-24 11:51:02.168 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-24 11:51:02.171 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'` or specify an integer width.
+2026-12-24 11:51:02.173 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-24 11:51:02.174 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-24 11:51:02.365 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-24 11:51:02.368 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'` or specify an integer width.
+2026-12-24 11:51:02.370 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-24 11:51:02.371 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+ok
+test_zero_capacity (test_business_dashboard.TestBusinessDashboard.test_zero_capacity) ... 2026-12-24 11:51:02.529 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-24 11:51:02.798 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-24 11:51:02.800 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'` or specify an integer width.
+2026-12-24 11:51:02.802 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-24 11:51:02.803 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+ok
+test_default_configuration (test_business_engine.TestBusinessConfiguration.test_default_configuration) ... ok
+test_invalid_configuration (test_business_engine.TestBusinessConfiguration.test_invalid_configuration) ... ok
+test_invalid_pump_cost (test_business_engine.TestBusinessConfiguration.test_invalid_pump_cost) ... ok
+test_zero_capacity_allowed (test_business_engine.TestBusinessConfiguration.test_zero_capacity_allowed) ... ok
+test_cost_override_and_fallback (test_business_engine.TestBusinessEconomics.test_cost_override_and_fallback) ... ok
+test_duplicate_recording_rejected (test_business_engine.TestBusinessEconomics.test_duplicate_recording_rejected) ... ok
+test_duration_boundaries (test_business_engine.TestBusinessEconomics.test_duration_boundaries) ... ok
+test_exact_economic_calculations (test_business_engine.TestBusinessEconomics.test_exact_economic_calculations) ... ok
+test_invalid_override_type (test_business_engine.TestBusinessEconomics.test_invalid_override_type) ... ok
+test_invalid_probabilities (test_business_engine.TestBusinessEconomics.test_invalid_probabilities) ... ok
+test_original_data_unchanged (test_business_engine.TestBusinessEconomics.test_original_data_unchanged) ... ok
+test_shuffled_row_alignment (test_business_engine.TestBusinessEconomics.test_shuffled_row_alignment) ... ok
+test_unknown_pump_rejected (test_business_engine.TestBusinessEconomics.test_unknown_pump_rejected) ... ok
+test_all_strategy_capacity_constraints (test_business_engine.TestBusinessOptimization.test_all_strategy_capacity_constraints) ... ok
+test_fractional_maintenance_hours (test_business_engine.TestBusinessOptimization.test_fractional_maintenance_hours) ... ok
+test_independent_exhaustive_optimality (test_business_engine.TestBusinessOptimization.test_independent_exhaustive_optimality) ... ok
+test_infeasible_hour_capacity (test_business_engine.TestBusinessOptimization.test_infeasible_hour_capacity) ... ok
+test_infeasible_selection_capacity (test_business_engine.TestBusinessOptimization.test_infeasible_selection_capacity) ... ok
+test_known_optimal_portfolio (test_business_engine.TestBusinessOptimization.test_known_optimal_portfolio) ... ok
+test_negative_optional_benefits (test_business_engine.TestBusinessOptimization.test_negative_optional_benefits) ... ok
+test_no_high_risk_candidates (test_business_engine.TestBusinessOptimization.test_no_high_risk_candidates) ... ok
+test_zero_capacity (test_business_engine.TestBusinessOptimization.test_zero_capacity) ... ok
+test_all_infeasible (test_business_engine.TestCapacitySensitivity.test_all_infeasible) ... ok
+test_capacity_feasibility_boundary (test_business_engine.TestCapacitySensitivity.test_capacity_feasibility_boundary) ... ok
+test_capacity_plateau (test_business_engine.TestCapacitySensitivity.test_capacity_plateau) ... ok
+test_invalid_capacity_levels (test_business_engine.TestCapacitySensitivity.test_invalid_capacity_levels) ... ok
+test_objective_monotonicity (test_business_engine.TestCapacitySensitivity.test_objective_monotonicity) ... ok
+test_sorted_unique_capacity_levels (test_business_engine.TestCapacitySensitivity.test_sorted_unique_capacity_levels) ... ok
+test_currency_formatting (test_business_engine.TestDashboardFormatting.test_currency_formatting) ... ok
+2026-12-24 11:51:03.196 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_dashboard_execution (test_dashboard.TestDashboard.test_dashboard_execution) ... ok
+test_dashboard_kpis (test_dashboard.TestDashboard.test_dashboard_kpis) ... ok
+test_dashboard_sections (test_dashboard.TestDashboard.test_dashboard_sections) ... ok
+test_dashboard_title (test_dashboard.TestDashboard.test_dashboard_title) ... ok
+test_canonical_label_mapping (test_integrity.TestAnalyticalIntegrity.test_canonical_label_mapping) ... ok
+test_feature_order (test_integrity.TestAnalyticalIntegrity.test_feature_order) ... ok
+test_high_risk_threshold (test_integrity.TestAnalyticalIntegrity.test_high_risk_threshold) ... ok
+test_permanent_split_dimensions (test_integrity.TestAnalyticalIntegrity.test_permanent_split_dimensions) ... ok
+test_probability_normalization (test_integrity.TestAnalyticalIntegrity.test_probability_normalization) ... ok
+test_reject_corrupted_duration (test_integrity.TestAnalyticalIntegrity.test_reject_corrupted_duration) ... ok
+test_reject_corrupted_failure_cost (test_integrity.TestAnalyticalIntegrity.test_reject_corrupted_failure_cost) ... ok
+test_reject_corrupted_net_benefit (test_integrity.TestAnalyticalIntegrity.test_reject_corrupted_net_benefit) ... ok
+test_reject_corrupted_risk_flag (test_integrity.TestAnalyticalIntegrity.test_reject_corrupted_risk_flag) ... ok
+test_reject_duplicate_identifier (test_integrity.TestAnalyticalIntegrity.test_reject_duplicate_identifier) ... ok
+test_reject_invalid_probability (test_integrity.TestAnalyticalIntegrity.test_reject_invalid_probability) ... ok
+test_saved_model_canonical_semantics (test_integrity.TestAnalyticalIntegrity.test_saved_model_canonical_semantics) ... ok
+test_train_test_separation (test_integrity.TestAnalyticalIntegrity.test_train_test_separation) ... ok
+test_atomic_json_round_trip (test_integrity.TestPublicationIntegrity.test_atomic_json_round_trip) ... ok
+test_reject_corrupted_published_artifact (test_integrity.TestPublicationIntegrity.test_reject_corrupted_published_artifact) ... ok
+test_abnormal_label_mapping (test_pipeline.TestMaintenancePipeline.test_abnormal_label_mapping) ... ok
+test_confusion_matrix (test_pipeline.TestMaintenancePipeline.test_confusion_matrix) ... ok
+test_dataset_integrity (test_pipeline.TestMaintenancePipeline.test_dataset_integrity) ... ok
+test_economic_consistency (test_pipeline.TestMaintenancePipeline.test_economic_consistency) ... ok
+test_historical_model_performance (test_pipeline.TestMaintenancePipeline.test_historical_model_performance) ... ok
+test_kpi_consistency (test_pipeline.TestMaintenancePipeline.test_kpi_consistency) ... ok
+test_milp_dominates_greedy_strategies (test_pipeline.TestMaintenancePipeline.test_milp_dominates_greedy_strategies) ... ok
+test_model_probability_semantics (test_pipeline.TestMaintenancePipeline.test_model_probability_semantics) ... ok
+test_optimization_benchmark (test_pipeline.TestMaintenancePipeline.test_optimization_benchmark) ... ok
+test_portfolio_constraints (test_pipeline.TestMaintenancePipeline.test_portfolio_constraints) ... ok
+test_portfolio_membership (test_pipeline.TestMaintenancePipeline.test_portfolio_membership) ... ok
+test_probability_bounds (test_pipeline.TestMaintenancePipeline.test_probability_bounds) ... ok
+test_strategy_improvement (test_pipeline.TestMaintenancePipeline.test_strategy_improvement) ... ok
+test_exact_capacity_feasibility (test_risk_precision.TestRiskPrecision.test_exact_capacity_feasibility) ... ok
+test_exact_decimal_boundaries (test_risk_precision.TestRiskPrecision.test_exact_decimal_boundaries) ... ok
+test_genuinely_infeasible_capacity (test_risk_precision.TestRiskPrecision.test_genuinely_infeasible_capacity) ... ok
+test_invalid_count (test_risk_precision.TestRiskPrecision.test_invalid_count) ... ok
+test_invalid_coverage (test_risk_precision.TestRiskPrecision.test_invalid_coverage) ... ok
+test_planner_and_sensitivity_consistency (test_risk_precision.TestRiskPrecision.test_planner_and_sensitivity_consistency) ... ok
+
+----------------------------------------------------------------------
+Ran 77 tests in 6.706s
+
+OK

@@ -1,0 +1,28 @@
+===== PROBABILITY STRESS TEST =====
+ probability_shift     status  high_risk_candidates  required_high_risk  selected_candidates  optimized_value  objective_change_pct  jaccard_similarity  original_plan_feasible  reoptimization_gain
+              0.00   Feasible                    59                  36                 37.0     2.101517e+06              0.000000            1.000000                    True             0.000000
+             -0.02   Feasible                    55                  33                 37.0     2.052355e+06             -2.339375            1.000000                    True             0.000000
+              0.02   Feasible                    61                  37                 37.0     2.132533e+06              1.475878            1.000000                    True             0.000000
+             -0.05   Feasible                    53                  32                 37.0     1.978706e+06             -5.843936            0.947368                    True            94.605766
+              0.05 Infeasible                    67                  41                  NaN              NaN                   NaN                 NaN                   False                  NaN
+             -0.10   Feasible                    41                  25                 37.0     1.855995e+06            -11.683101            0.947368                    True           289.460696
+              0.10 Infeasible                    78                  47                  NaN              NaN                   NaN                 NaN                   False                  NaN
+
+===== DETAILED RESULTS =====
+ probability_shift  high_risk_candidates  required_high_risk  original_plan_value  original_plan_high_risk  original_plan_feasible     status  selected_candidates  maintenance_hours  high_risk_selected  optimized_value  objective_change_pct  common_selections  removed_selections  added_selections  jaccard_similarity  reoptimization_gain                                                 reason
+              0.00                    59                  36         2.101517e+06                       37                    True   Feasible                 37.0              148.0                37.0     2.101517e+06              0.000000               37.0                 0.0               0.0            1.000000             0.000000                                                    NaN
+             -0.02                    55                  33         2.052355e+06                       37                    True   Feasible                 37.0              148.0                37.0     2.052355e+06             -2.339375               37.0                 0.0               0.0            1.000000             0.000000                                                    NaN
+              0.02                    61                  37         2.132533e+06                       37                    True   Feasible                 37.0              148.0                37.0     2.132533e+06              1.475878               37.0                 0.0               0.0            1.000000             0.000000                                                    NaN
+             -0.05                    53                  32         1.978611e+06                       37                    True   Feasible                 37.0              148.0                37.0     1.978706e+06             -5.843936               36.0                 1.0               1.0            0.947368            94.605766                                                    NaN
+              0.05                    67                  41         2.160249e+06                       37                   False Infeasible                  NaN                NaN                 NaN              NaN                   NaN                NaN                 NaN               NaN                 NaN                  NaN Required high-risk selections: 41; available slots: 37
+             -0.10                    41                  25         1.855705e+06                       32                    True   Feasible                 37.0              148.0                33.0     1.855995e+06            -11.683101               36.0                 1.0               1.0            0.947368           289.460696                                                    NaN
+              0.10                    78                  47         2.192475e+06                       37                   False Infeasible                  NaN                NaN                 NaN              NaN                   NaN                NaN                 NaN               NaN                 NaN                  NaN Required high-risk selections: 47; available slots: 37
+
+Scenarios: 7
+Feasible scenarios: 5
+Protected artifacts: 27
+Original artifacts unchanged: PASS
+Baseline objective reproduced: PASS
+Output directory: <LOCAL_WORKSPACE>/pump_robustness_audit_20261224_115746
+
+DECISION ROBUSTNESS AUDIT: PASS

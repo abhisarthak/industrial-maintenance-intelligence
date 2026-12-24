@@ -1,499 +1,282 @@
-# Industrial Pump Condition Monitoring & Maintenance Optimization
+# Equipment Condition Monitoring & Industrial Decision Intelligence
 
-An explainable machine learning and operations research
-decision-support system for acoustic condition monitoring
-and resource-constrained maintenance prioritization.
+**Turning equipment condition data into better business decisions.**
 
-## 1. Business Problem
+**Implemented case study:** Industrial pump maintenance planning.
 
-Industrial maintenance teams operate under limited workforce,
-maintenance capacity and financial resources.
+An interactive application that helps businesses evaluate maintenance
+priorities, financial consequences, available resources and operational risks.
 
-Identifying abnormal equipment conditions alone does not
-determine which maintenance activities should be prioritized.
+## The Business Problem
 
-This project integrates acoustic condition classification,
-explainable AI, economic decision modeling and mathematical
-optimization into a unified maintenance decision framework.
+Manufacturing companies operate with limited maintenance budgets,
+workforce capacity and time.
 
-## 2. Verified Results
+Identifying abnormal equipment conditions is important, but management
+must also decide which maintenance activities should receive priority.
 
-| Metric | Result |
+This project addresses four practical business questions:
+
+- Which maintenance activities should receive priority?
+- What are the potential financial consequences?
+- How should limited maintenance hours be allocated?
+- Can the maintenance plan satisfy operational risk policies?
+
+## The Solution
+
+I developed an interactive decision-support application that combines
+equipment condition analysis, financial evaluation and resource
+optimization.
+
+Business users can configure their financial assumptions, available
+maintenance hours and risk policies to generate and compare
+maintenance recommendations.
+
+## How It Works
+
+Equipment condition data
+→ Abnormal condition identification
+→ Financial evaluation
+→ Resource and risk assessment
+→ Optimized maintenance recommendations
+→ Interactive dashboard and reports
+
+The objective is not simply to identify abnormal conditions,
+but to support better business decisions.
+
+## Key Results
+
+| Performance indicator | Verified result |
 |---|---:|
-| Acoustic recordings | 868 |
-| Pump identifiers | 4 |
-| Acoustic features | 18 |
-| Training recordings | 694 |
-| Testing recordings | 174 |
+| Historical acoustic recordings analyzed | 868 |
 | Classification accuracy | 88.51% |
-| Abnormal-class precision | 87.37% |
-| Abnormal-class recall | 91.21% |
 | F1 score | 89.25% |
+| Abnormal-condition recall | 91.21% |
 | ROC-AUC | 0.9597 |
-| Brier score | 0.0844 |
+| Default modeled net economic benefit | INR 21.02 lakh |
+| Improvement over best tested risk-compliant heuristic | 2.47% |
+| Automated tests passed | 77 |
+
+Classification results are based on a historical test set of
+174 recordings associated with four pump identifiers.
+
+Financial results represent modeled benefits under specified
+assumptions, not actual industrial savings.
+
+## Working Application
+
+The application provides three complementary views.
+
+### Business Planner
+
+Configure financial assumptions, equipment-specific costs,
+maintenance capacity and risk policies.
+
+Generate maintenance recommendations, compare alternative
+strategies, evaluate capacity changes and export reports.
+
+### Historical Results
+
+Explore established analytical results and maintenance
+strategy comparisons.
+
+### Machine Learning and Explainability
+
+Review predictive performance and understand which acoustic
+features influence model predictions.
+
+## Application Demonstration
+
+### From equipment conditions to business decisions
+
+![Application overview](docs/images/dashboard-overview.png)
+
+The interactive application allows decision-makers to
+configure financial assumptions, maintenance resources
+and operational risk policies.
+
+### Recommended maintenance decisions
+
+![Business decision results](docs/images/business-results.png)
+
+Under the default scenario, the recommended portfolio
+selects 37 maintenance candidates within 148 available
+hours, achieving 62.71% high-risk coverage and approximately
+INR 21.02 lakh in modeled net economic benefit.
+
+The displayed 8.40% improvement is relative to ML probability
+ranking, which does not satisfy the configured risk policy.
+The improvement over the best tested risk-compliant
+heuristic is 2.47%.
+
+These are modeled scenario benefits, not realized
+industrial savings.
+
+## Example Business Scenario
+
+A maintenance manager has limited resources and needs to
+prioritize competing maintenance requirements.
+
+### Business inputs
+
+| Parameter | Example value |
+|---|---:|
+| Base failure consequence | INR 50,000 |
+| Base maintenance cost | INR 6,000 |
+| Available maintenance capacity | 148 hours |
+| Maximum maintenance selections | 37 |
+| High-risk threshold | 80% |
+| Minimum high-risk coverage | 60% |
+
+### Recommended plan
+
+| Business output | Result |
+|---|---:|
 | Selected maintenance candidates | 37 |
-| Selected abnormal recordings | 36 |
-| Maintenance capacity utilized | 148/148 hours |
-| Selection precision | 97.30% |
-| Observed abnormality coverage | 39.56% |
-| High-risk candidate coverage | 62.71% |
-| Modeled net economic benefit | INR 2,101,517.10 |
-| Improvement over ML ranking | 8.40% |
-| Analytical regression tests | 13 passed |
-| Dashboard integration tests | 4 passed |
-| Additional integrity tests | 15 passed |
-| Total automated tests | 32/32 passed |
-| Acoustic feature values verified | 15,624/15,624 |
-| Unseen-pump pooled accuracy | 54.15% |
-| Unseen-pump pooled ROC-AUC | 0.6231 |
-
-Financial results represent modeled scenario benefits,
-not realized industrial savings.
-
-## 3. System Architecture
-
-```mermaid
-flowchart TD
-    A[MIMII Acoustic Recordings] --> B[Acoustic Feature Engineering]
-    B --> C[Processed Feature Dataset]
-    C --> D[Data Integrity Validation]
-    D --> E[Random Forest Classification]
-    E --> F[Abnormal Condition Probability]
-    E --> G[SHAP Explainability]
-    C --> H[Acoustic Severity Estimation]
-    F --> I[Economic Decision Modeling]
-    H --> I
-    I --> J[MILP Maintenance Optimization]
-    J --> K[Strategy Benchmarking]
-    G --> L[Streamlit Dashboard]
-    K --> L
-    J --> L
-```
-
-## 4. Dataset and Acoustic Features
-
-The project uses a subset of the MIMII industrial machine
-acoustic dataset.
-
-| Pump identifier | Normal | Abnormal | Total |
-|---|---:|---:|---:|
-| id_00 | 10 | 143 | 153 |
-| id_02 | 9 | 111 | 120 |
-| id_04 | 254 | 100 | 354 |
-| id_06 | 139 | 102 | 241 |
-| Total | 412 | 456 | 868 |
-
-The processed dataset contains 18 numerical acoustic features:
-
-- Root Mean Square (RMS)
-- Zero Crossing Rate (ZCR)
-- Spectral Centroid
-- Spectral Bandwidth
-- Spectral Rolloff
-- 13 Mel-Frequency Cepstral Coefficients (MFCCs)
-
-Data validation checks missing values, duplicate recording
-identifiers, non-finite features and correspondence between
-the processed dataset and available raw audio files.
-
-The maintained analytical pipeline starts from processed
-features. A separate acoustic feature audit reproduced all
-15,624 historical feature values within specified numerical
-tolerances across all 868 recordings.
-
-The original recordings contain eight channels, sampled at
-16 kHz, with a duration of ten seconds each.
-
-## 5. Machine Learning
-
-Logistic Regression, Decision Tree and Random Forest were
-investigated during historical model development.
-
-The maintained implementation reproduces the selected
-Random Forest baseline.
+| Maintenance hours allocated | 148 |
+| High-risk candidates selected | 37 of 59 |
+| High-risk coverage | 62.71% |
+| Modeled net economic benefit | INR 21.02 lakh |
 
-### Random Forest configuration
-
-- Number of trees: 200
-- Maximum depth: unrestricted
-- Maximum features: square root
-- Minimum samples split: 2
-- Minimum samples leaf: 1
-- Random state: 42
+The system also identifies when the requested risk policy
+cannot be satisfied with the available resources.
 
-### Confusion Matrix
+Maintenance candidates represent historical recordings,
+not independently identified physical assets.
+
+## Potential Business Value
+
+The application demonstrates how organizations could use
+operational data to support:
+
+- Maintenance prioritization.
+- Resource allocation.
+- Financial evaluation of competing decisions.
+- Operational risk assessment.
+- Maintenance capacity planning.
+- Transparent and reproducible decision-making.
 
-| | Predicted normal | Predicted abnormal |
-|---|---:|---:|
-| Actual normal | 71 | 12 |
-| Actual abnormal | 8 | 83 |
+These are potential business applications, not measured
+client outcomes.
 
-The probability extraction explicitly identifies the
-abnormal class using the model's class ordering.
+## Scientific and Engineering Verification
 
-This prevents incorrect interpretation of predict_proba
-columns.
+The project includes:
 
-The maintained implementation uses canonical labels:
-normal = 0 and abnormal = 1.
+- 18 engineered acoustic features.
+- Four classification approaches.
+- Eight maintenance strategy benchmarks.
+- Statistical comparisons and confidence intervals.
+- Held-out pump-identifier evaluation.
+- Seven probability stress scenarios.
+- Capacity sensitivity analysis.
+- Reproducible analytical pipeline.
+- 77 passing automated tests.
 
-The historical stratified recording-level partition is
-preserved using a fingerprint-verified local manifest.
+Random Forest achieved the strongest observed classification
+results. Statistical superiority over Logistic Regression
+was not established.
 
-Leave-One-Pump-Out evaluation produced pooled accuracy
-of 54.15%, balanced accuracy of 52.41%, and ROC-AUC of
-0.6231. Generalization to unseen pump identifiers is weak.
+The optimization model achieved 2.47% higher modeled benefit
+than the best tested risk-compliant heuristic.
 
-See [Generalization Evaluation](docs/generalization-evaluation.md).
+The improvement over conventional probability ranking was
+8.40%, although that baseline did not satisfy the required
+risk coverage.
 
-## 6. Explainable AI
+## Run the Application
 
-TreeSHAP is used to explain the Random Forest's abnormal
-condition probability.
+Follow the environment setup, dependency installation and
+artifact preparation instructions in the
+[Technical Reference](docs/technical-reference.md) and
+[Reproducibility Guide](docs/reproducibility.md).
 
-The five most influential features by mean absolute SHAP
-value are:
+After completing the required setup, launch the application:
 
-1. MFCC_13
-2. MFCC_11
-3. MFCC_8
-4. MFCC_5
-5. MFCC_7
+    python -m streamlit run notebooks/app.py
 
-![Global SHAP importance](results/explainability/abnormal_shap_importance.png)
+Open the local URL displayed in the terminal.
 
-The implementation verifies SHAP additivity against the
-correct abnormal-class model probability.
+## Explore the Project
 
-Maximum observed reconstruction error: approximately
-8.88e-16.
+### Business Documentation
 
-SHAP explains model behavior and does not establish
-physical causation.
+| Document | Purpose |
+|---|---|
+| [Business Case Study](docs/business-case-study.md) | Business problem, solution and potential value |
+| [Business Model](docs/business-model.md) | Financial assumptions and decision formulation |
+| [Business User Guide](docs/business-user-guide.md) | Application operation and scenario analysis |
 
-## 7. Economic Decision Modeling
+### Technical Documentation
 
-Acoustic severity is calculated as the Euclidean distance
-of standardized acoustic features from the candidate
-population centroid.
+| Document | Purpose |
+|---|---|
+| [Technical Reference](docs/technical-reference.md) | Complete methodology, architecture and implementation |
+| [Final Verification Report](docs/final-verification-report.md) | Extended scientific evaluation |
+| [Verification Report](docs/verification-report.md) | Engineering and quality assurance |
+| [Generalization Evaluation](docs/generalization-evaluation.md) | Performance on held-out pump identifiers |
+| [Reproducibility Guide](docs/reproducibility.md) | Reproducing analytical results |
+| [Development History](docs/development-history.md) | Project development and corrections |
+| [Changelog](CHANGELOG.md) | Version history |
 
-The normalized severity score is used to construct
-heterogeneous economic scenario parameters.
+### Source Code and Evidence
 
-$$
-C_{f,i} = 50000(1+s_i)
-$$
+| Directory | Contents |
+|---|---|
+| [src/](src/) | Core analytical and optimization modules |
+| [notebooks/](notebooks/) | Application and analytical notebooks |
+| [scripts/](scripts/) | Verification and experimental scripts |
+| [results/](results/) | Analytical results |
+| [results/audit/](results/audit/) | Aggregate experimental evidence |
+| [tests/](tests/) | Automated tests |
+| [config/](config/) | Analytical configuration |
 
-$$
-C_{m,i} = 6000(1+0.5s_i)
-$$
+## Limitations
 
-The modeled expected net benefit is:
+This project is a functional research prototype, not a
+production industrial maintenance system.
 
-$$
-B_i = p_i C_{f,i} - C_{m,i}
-$$
+- Historical recording-level accuracy does not establish
+  reliable performance on unfamiliar equipment.
+- Pooled held-out pump-identifier accuracy was 54.15%.
+- Abnormality probability is not a validated future
+  failure probability.
+- Financial consequences and maintenance costs are
+  configurable modeling assumptions.
+- Recommendations operate on recording-level candidates.
+- No actual client savings or industrial deployment
+  outcomes have been established.
 
-Where:
+Commercial deployment requires client-specific validation,
+engineering approval, system integration and security review.
 
-- p_i: predicted abnormal-condition probability
-- s_i: normalized acoustic severity
-- C_f: assumed failure consequence
-- C_m: assumed maintenance cost
-- B_i: modeled net economic benefit
+## Technology
 
-Maintenance duration is assigned using acoustic severity
-bands of 2, 4, 6 and 8 hours.
+Python, NumPy, Pandas, Librosa, scikit-learn, Random Forest,
+SHAP, SciPy MILP, Streamlit, Git and automated testing.
 
-These costs and durations are scenario assumptions.
-Abnormal-condition probability is not a validated
-time-dependent failure probability.
+## Dataset
 
-## 8. Maintenance Optimization
+The project uses the MIMII industrial machine sound dataset.
 
-The binary maintenance selection problem is solved using
-Mixed-Integer Linear Programming (MILP).
-
-### Objective
-
-$$
-\max \sum_i B_i x_i
-$$
-
-### Constraints
-
-Maximum maintenance selections:
-
-$$
-\sum_i x_i \leq 37
-$$
-
-Maintenance-hour capacity:
-
-$$
-\sum_i t_i x_i \leq 148
-$$
-
-Minimum high-risk coverage:
-
-$$
-\sum_{i \in H} x_i \geq 36
-$$
-
-Binary decision variables:
-
-$$
-x_i \in \{0,1\}
-$$
-
-The high-risk set contains 59 recording-level candidates
-with abnormal-condition probability of at least 0.80.
-
-The minimum coverage requirement is 60%, rounded upward
-to 36 candidates.
-
-The implementation uses SciPy MILP with the HiGHS solver.
-
-An independent dynamic programming audit reproduced both
-the economic and risk-constrained optimal objectives,
-with zero observed objective difference.
-
-## 9. Maintenance Strategy Benchmarking
-
-| Strategy | Selected | Hours | Abnormal selected | Modeled net benefit (INR) |
-|---|---:|---:|---:|---:|
-| ML probability ranking | 33 | 148 | 33 | 1,938,618.58 |
-| Economic ranking | 29 | 148 | 29 | 1,772,662.75 |
-| Benefit per hour ranking | 37 | 110 | 32 | 1,812,322.86 |
-| Economic MILP | 37 | 148 | 36 | 2,101,517.10 |
-| Risk-constrained MILP | 37 | 148 | 36 | 2,101,517.10 |
-
-The risk-constrained MILP improves modeled net benefit
-by 8.40% relative to ML probability ranking.
-
-Economic MILP and risk-constrained MILP achieve the same
-objective in this historical scenario. The additional
-risk-coverage requirement does not reduce the optimum.
-
-## 10. Streamlit Decision-Support Dashboard
-
-The dashboard presents:
-
-- Executive maintenance KPIs
-- Classification performance and confusion matrix
-- Probability evaluation
-- Five-strategy comparison
-- Selected maintenance portfolio
-- Pump-identifier filtering
-- CSV portfolio export
-- Global and local SHAP explanations
-- Economic assumptions and research limitations
-
-The dashboard consumes verified analytical outputs
-rather than maintaining separate result calculations.
-
-It resolves the latest successfully published local run
-and verifies artifact fingerprints. If no local run is
-available, it displays committed reference results.
-
-It displays offline results and does not perform live
-acoustic inference.
-
-## 11. Repository Structure
-
-```text
-config/
-    dataset_metadata.json
-    dataset_split_manifest.csv  # generated locally
-
-src/
-    config.py
-    data_validation.py
-    prepare_split.py
-    dataset_split.py
-    feature_extraction.py
-    feature_audit.py
-    train_model.py
-    prediction_validation.py
-    explainability.py
-    economic_model.py
-    economic_validation.py
-    optimization.py
-    generalization.py
-    pipeline.py
-    publication.py
-
-tests/
-    test_pipeline.py
-    test_dashboard.py
-    test_integrity.py
-
-notebooks/
-    app.py
-    01_End_to_End_Pump_Predictive_Maintenance.ipynb
-
-docs/
-    verification-report.md
-    generalization-evaluation.md
-    reproducibility.md
-    development-history.md
-    legacy/
-
-results/       # historical reference results
-models/        # locally trained model
-runs/          # locally published analytical runs
-data/          # local raw and processed datasets
-
-README.md
-CHANGELOG.md
-requirements.txt
-requirements-lock.txt
-.gitignore
-```
-
-## 12. Installation and Execution
-
-Tested locally using Python 3.14.3 on macOS.
-
-```bash
-git clone https://github.com/abhisarthak/industrial-pump-failure-prediction.git
-
-cd industrial-pump-failure-prediction
-
-python -m venv .venv
-
-source .venv/bin/activate
-
-python -m pip install -r requirements.txt
-```
-
-### Launch the dashboard
-
-The dashboard uses committed analytical result files
-and does not require the raw audio dataset.
-
-```bash
-python -m streamlit run notebooks/app.py
-```
-
-### Regenerate analytical results
-
-The original processed feature dataset is required at:
-
-```text
-data/processed/pump_features.csv
-```
-
-The dataset is not included in the repository.
-
-Reconstruct and verify the permanent dataset partition:
-
-```bash
-python -m src.prepare_split
-python -m src.dataset_split
-```
-
-Execute and publish a complete verified analytical run:
-
-```bash
-python -m src.publication
-```
-
-The low-level `python -m src.pipeline` command writes
-directly to configured output directories.
-
-See [Reproducibility Guide](docs/reproducibility.md).
-
-### Run automated verification
-
-After preparing the dataset and regenerating results:
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-The dependency lock file records the tested local
-environment. Installation on other operating systems
-has not yet been independently verified.
-
-## 13. Engineering and Quality Assurance
-
-The maintained implementation provides:
-
-- Modular analytical components
-- Single-command pipeline orchestration
-- Explicit probability-class interpretation
-- Persisted model artifacts
-- Machine-readable analytical results
-- SHAP additivity validation
-- Economic calculation consistency checks
-- Maintenance constraint verification
-- Historical numerical regression tests
-- Streamlit integration tests
-- Canonical label and partition verification
-- Prediction and economic artifact validation
-- SHA-256 artifact fingerprints
-- Staged execution and atomic publication
-- Tested failure recovery and corruption detection
-- 32 automated regression tests
-
-The processed-feature analytical pipeline completed
-three consecutive local runs in 1.28, 1.13 and 1.18 seconds.
-
-These runtimes exclude raw-audio feature extraction.
-
-## 14. Research Limitations
-
-- The dataset represents 868 recordings associated
-  with four pump identifiers.
-- Maintenance candidates represent recordings,
-  not independent physical assets.
-- Recording-level evaluation achieves 88.51% accuracy,
-  but unseen-pump pooled accuracy is only 54.15%.
-- Unseen-pump pooled balanced accuracy is 52.41%,
-  indicating weak generalization.
-- Historical test data informed threshold analysis.
-- The classifier identifies abnormal conditions,
-  not remaining useful life or time to failure.
-- Economic parameters are assumed scenario values.
-- Severity is an acoustic statistical distance,
-  not a validated physical degradation measure.
-- Financial benefits have not been validated
-  through industrial deployment.
-- The dashboard is an offline research prototype.
-
-## 15. Historical Development
-
-The original research notebook and development
-documentation are retained for traceability.
-
-Some historical outputs contain incorrect class
-interpretations and outdated economic scenarios.
-
-The maintained src/ implementation and verified
-result files supersede those historical outputs.
-
-See [Historical Development Record](docs/development-history.md).
-
-## 16. Technology Stack
-
-Python, NumPy, Pandas, SciPy, scikit-learn, Librosa,
-SHAP, Matplotlib, Seaborn, Streamlit, Joblib, Git.
-
-## 17. Verification and Release Documentation
-
-- [Verification Report](docs/verification-report.md)
-- [Generalization Evaluation](docs/generalization-evaluation.md)
-- [Reproducibility Guide](docs/reproducibility.md)
-- [Release Changelog](CHANGELOG.md)
-
-The project is an offline research prototype rather than
-a production-ready industrial maintenance system.
+See [DATA_NOTICE.md](DATA_NOTICE.md) for attribution,
+licensing information and dataset usage considerations.
 
 ## Author
 
 **Abhishek Kumar**
 
-M.Tech — Operations Research and Data Analytics
+IIT Kharagpur
 
-Indian Institute of Technology Kharagpur
+Operations Research and Data Analytics
+
+Engineering | Data Analytics | Machine Learning |
+Mathematical Optimization | Applied AI
+
+Developed through an AI-assisted engineering workflow
+involving analytical design, implementation, debugging,
+evaluation and documentation.
+
+---
+
+**From equipment condition data to actionable business decisions.**

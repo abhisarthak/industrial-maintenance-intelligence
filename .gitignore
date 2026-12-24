@@ -35,3 +35,8 @@ runs/
 
 # Locally reconstructed dataset manifest
 config/dataset_split_manifest.csv
+
+# Local row-level audit evidence
+results/audit/model_comparison/paired_predictions.csv
+results/audit/optimization_comparison/strategy_portfolios.csv
+results/audit/decision_robustness/stress_test_portfolios.csv

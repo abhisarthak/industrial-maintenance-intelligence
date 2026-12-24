@@ -27,6 +27,137 @@ from src.config import (
 )
 
 
+from src.business_config import (
+    BusinessScenario,
+    DEFAULT_SCENARIO,
+)
+
+
+def calculate_scenario_economics(
+    candidates,
+    scenario=DEFAULT_SCENARIO,
+):
+    """Recalculate economics without modifying input data or files."""
+
+    if not isinstance(scenario, BusinessScenario):
+        raise TypeError("Expected a BusinessScenario")
+
+    required = [
+        "recording_index",
+        "p_abnormal",
+        "condition_severity",
+        "severity_normalized",
+    ]
+
+    missing = [
+        column for column in required
+        if column not in candidates.columns
+    ]
+
+    if missing:
+        raise ValueError(f"Missing required columns: {missing}")
+
+    if candidates.empty:
+        raise ValueError("No maintenance candidates")
+
+    result = candidates.copy(deep=True)
+
+    if (
+        result["recording_index"].isna().any()
+        or not result["recording_index"].is_unique
+    ):
+        raise ValueError("Invalid candidate identifiers")
+
+    p = result["p_abnormal"].to_numpy(dtype=float)
+
+    severity = result[
+        "condition_severity"
+    ].to_numpy(dtype=float)
+
+    normalized = result[
+        "severity_normalized"
+    ].to_numpy(dtype=float)
+
+    if not np.isfinite(
+        np.column_stack([p, severity, normalized])
+    ).all():
+        raise ValueError("Non-finite analytical inputs")
+
+    if not ((p >= 0) & (p <= 1)).all():
+        raise ValueError("Invalid abnormality probabilities")
+
+    if not (severity >= 0).all():
+        raise ValueError("Negative acoustic severity")
+
+    if not (
+        (normalized >= 0) & (normalized <= 1)
+    ).all():
+        raise ValueError("Invalid normalized severity")
+
+    with np.errstate(
+        over="raise",
+        invalid="raise",
+        divide="raise",
+    ):
+        result["failure_cost"] = (
+            scenario.base_failure_cost
+            * (1 + normalized)
+        )
+
+        result["maintenance_cost"] = (
+            scenario.base_maintenance_cost
+            * (
+                1
+                + scenario.maintenance_severity_multiplier
+                * normalized
+            )
+        )
+
+        result["maintenance_hours"] = np.select(
+            [
+                severity <= threshold
+                for threshold in scenario.severity_thresholds
+            ],
+            list(scenario.maintenance_duration_hours[:-1]),
+            default=scenario.maintenance_duration_hours[-1],
+        )
+
+        result["expected_loss_proxy"] = (
+            p * result["failure_cost"]
+        )
+
+        result["expected_net_benefit"] = (
+            result["expected_loss_proxy"]
+            - result["maintenance_cost"]
+        )
+
+        result["benefit_per_hour"] = (
+            result["expected_net_benefit"]
+            / result["maintenance_hours"]
+        )
+
+        result["high_risk"] = (
+            p >= scenario.high_risk_threshold
+        ).astype(int)
+
+    calculated_columns = [
+        "failure_cost",
+        "maintenance_cost",
+        "maintenance_hours",
+        "expected_loss_proxy",
+        "expected_net_benefit",
+        "benefit_per_hour",
+        "high_risk",
+    ]
+
+    if not np.isfinite(
+        result[calculated_columns].to_numpy(dtype=float)
+    ).all():
+        raise ValueError("Non-finite economic results")
+
+    return result
+
+
 def build_economic_candidates():
 
     df = validate_dataset(check_audio=False)
@@ -84,40 +215,7 @@ def build_economic_candidates():
         severity_normalized
     )
 
-    candidates["failure_cost"] = (
-        BASE_FAILURE_COST
-        * (1 + severity_normalized)
-    )
-
-    candidates["maintenance_cost"] = (
-        BASE_MAINTENANCE_COST
-        * (1 + MAINTENANCE_SEVERITY_MULTIPLIER * severity_normalized)
-    )
-
-    candidates["maintenance_hours"] = pd.cut(
-        severity,
-        bins=[-np.inf, *SEVERITY_THRESHOLDS, np.inf],
-        labels=list(MAINTENANCE_DURATION_HOURS)
-    ).astype(int)
-
-    candidates["expected_loss_proxy"] = (
-        candidates["p_abnormal"]
-        * candidates["failure_cost"]
-    )
-
-    candidates["expected_net_benefit"] = (
-        candidates["expected_loss_proxy"]
-        - candidates["maintenance_cost"]
-    )
-
-    candidates["benefit_per_hour"] = (
-        candidates["expected_net_benefit"]
-        / candidates["maintenance_hours"]
-    )
-
-    candidates["high_risk"] = (
-        candidates["p_abnormal"] >= HIGH_RISK_THRESHOLD
-    ).astype(int)
+    candidates = calculate_scenario_economics(candidates)
 
     candidates.to_csv(
         RESULTS_DIR / "economic_candidates.csv",

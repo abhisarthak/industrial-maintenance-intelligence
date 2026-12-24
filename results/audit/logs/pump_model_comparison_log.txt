@@ -1,0 +1,48 @@
+
+HARMONIZED MODEL COMPARISON
+===========================================================================
+Training shape: (694, 18)
+Testing shape: (174, 18)
+Positive class: 1
+Threshold: 0.5
+
+Evaluating: Majority baseline
+Accuracy: 0.522989
+F1: 0.686792
+ROC-AUC: 0.5
+
+Evaluating: Logistic Regression
+Accuracy: 0.867816
+F1: 0.877005
+ROC-AUC: 0.944923
+
+Evaluating: Decision Tree
+Accuracy: 0.810345
+F1: 0.827225
+ROC-AUC: 0.898517
+
+Evaluating: Random Forest
+Accuracy: 0.885057
+F1: 0.892473
+ROC-AUC: 0.959685
+
+FINAL COMPARISON
+              model  train_accuracy  accuracy  balanced_accuracy  precision   recall       f1  roc_auc  brier_score  accuracy_gap
+  Majority baseline        0.525937  0.522989           0.500000   0.522989 1.000000 0.686792 0.500000     0.477011      0.002948
+Logistic Regression        0.865994  0.867816           0.866212   0.854167 0.901099 0.877005 0.944923     0.095701     -0.001822
+      Decision Tree        0.889049  0.810345           0.807560   0.790000 0.868132 0.827225 0.898517     0.136468      0.078704
+      Random Forest        1.000000  0.885057           0.883755   0.873684 0.912088 0.892473 0.959685     0.084407      0.114943
+
+CONFUSION MATRICES
+              model  tn  fp  fn  tp
+  Majority baseline   0  83   0  91
+Logistic Regression  69  14   9  82
+      Decision Tree  62  21  12  79
+      Random Forest  71  12   8  83
+
+Protected artifacts: 27
+Original artifacts unchanged: PASS
+Prediction count: 696
+Output directory: <LOCAL_WORKSPACE>/pump_model_audit_20261224_115405
+
+MODEL COMPARISON AUDIT: PASS

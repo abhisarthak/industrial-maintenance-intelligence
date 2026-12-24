@@ -1,0 +1,8 @@
+probability_shift,high_risk_candidates,required_high_risk,original_plan_value,original_plan_high_risk,original_plan_feasible,status,selected_candidates,maintenance_hours,high_risk_selected,optimized_value,objective_change_pct,common_selections,removed_selections,added_selections,jaccard_similarity,reoptimization_gain,reason
+0.0,59,36,2101517.097786164,37,True,Feasible,37.0,148.0,37.0,2101517.097786164,0.0,37.0,0.0,0.0,1.0,0.0,
+-0.02,55,33,2052354.7322339208,37,True,Feasible,37.0,148.0,37.0,2052354.7322339208,-2.33937499742605,37.0,0.0,0.0,1.0,0.0,
+0.02,61,37,2132532.9354322623,37,True,Feasible,37.0,148.0,37.0,2132532.9354322623,1.4758784346209637,37.0,0.0,0.0,1.0,0.0,
+-0.05,53,32,1978611.1839055559,37,True,Feasible,37.0,148.0,37.0,1978705.7896714911,-5.843935709304861,36.0,1.0,1.0,0.9473684210526315,94.60576593526639,
+0.05,67,41,2160249.256561968,37,False,Infeasible,,,,,,,,,,,Required high-risk selections: 41; available slots: 37
+-0.1,41,25,1855705.2700249483,32,True,Feasible,37.0,148.0,33.0,1855994.7307212907,-11.683101095085922,36.0,1.0,1.0,0.9473684210526315,289.4606963424012,
+0.1,78,47,2192475.377994751,37,False,Infeasible,,,,,,,,,,,Required high-risk selections: 47; available slots: 37
