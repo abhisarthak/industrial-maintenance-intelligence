@@ -450,9 +450,9 @@ requirements-lock.txt
 Tested locally using Python 3.14.3 on macOS.
 
 ```bash
-git clone https://github.com/abhisarthak/industrial-pump-failure-prediction.git
+git clone https://github.com/abhisarthak/industrial-maintenance-intelligence.git
 
-cd industrial-pump-failure-prediction
+cd industrial-maintenance-intelligence
 
 python -m venv .venv
 
