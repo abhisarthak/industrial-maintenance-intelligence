@@ -25,7 +25,7 @@ from src.config import (
 
 
 st.set_page_config(
-    page_title="Industrial Pump Maintenance",
+    page_title="Industrial Maintenance Intelligence",
     page_icon="⚙️",
     layout="wide"
 )
@@ -79,11 +79,11 @@ except (FileNotFoundError, ValueError) as exc:
     st.stop()
 
 
-st.title("Industrial Pump Maintenance Decision Support")
+st.title("Industrial Maintenance Intelligence")
 
 st.markdown(
-    "Acoustic condition monitoring · Random Forest · "
-    "SHAP explainability · Economic modeling · MILP"
+    "Equipment condition monitoring · "
+    "Financial evaluation · Maintenance planning"
 )
 
 st.info(
@@ -507,6 +507,6 @@ with technical_tab:
         """)
 
     st.caption(
-        "Industrial Pump Condition Monitoring | "
+        "Industrial Maintenance Intelligence | "
         "Machine Learning + Explainable AI + Operations Research"
     )

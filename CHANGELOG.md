@@ -41,6 +41,24 @@
 - Default improvement over ML ranking remained 8.40%.
 - Interactive scenario and export serialization tests passed.
 
+### Extended Scientific Verification
+
+- Benchmarked four classification approaches.
+- Added paired bootstrap confidence intervals and
+  McNemar statistical comparisons.
+- Compared eight maintenance optimization strategies.
+- Verified 2.47% modeled benefit improvement over the
+  best tested risk-compliant heuristic.
+- Evaluated seven deterministic probability stress scenarios.
+- Identified five feasible and two infeasible scenarios.
+- Observed minimum portfolio Jaccard similarity of
+  94.74% among feasible stress scenarios.
+- Re-executed all 77 automated tests successfully.
+- Added aggregate experimental evidence and sanitized logs.
+- Added the final scientific verification report.
+- Simplified the README for business stakeholders while
+  preserving the complete technical reference.
+
 ### Limitations
 
 - No validated industrial failure probability or savings.

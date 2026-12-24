@@ -118,7 +118,7 @@ McNemar comparisons, not the bootstrap intervals.
 Recording dependence, historical test-set exposure
 and training variability limit statistical inference.
 
-## 5. External generalization
+## 5. Held-out pump-identifier generalization
 
 Leave-one-pump-identifier-out evaluation showed
 substantially weaker performance.

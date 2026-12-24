@@ -21,12 +21,12 @@ from src.business_planner import (
 
 def render_business_planner(candidates):
 
-    st.header("Interactive Business Maintenance Planner")
+    st.header("Interactive Maintenance Planner")
 
     st.caption(
-        "Configure financial assumptions, operational "
-        "resources and risk policies without retraining "
-        "the machine learning model."
+        "Configure business costs, available maintenance "
+        "resources and risk policies to generate "
+        "maintenance recommendations."
     )
 
     st.info(
